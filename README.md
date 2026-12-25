@@ -193,27 +193,6 @@ kpack run and kpack watch work with emulators only. For a real phone, build a fi
 
 ---
 
-## Work on this repository
-
-| Path | What it is |
-|---|---|
-| `kpack/` | The kpack tool. Package names and versions are in `kpack/catalog.toml`. |
-| `examples/` | The apps, each a folder with `app.toml` and Kotlin files. |
-| `site-src/` | Website sources. New tools and apps are listed in `site-src/projects.json`, and pages in `site-src/pages.json`. |
-| `kpack.pyz`, `index.html`, `site/` | Generated. Don't edit these. |
-
-```bash
-python3 -m unittest discover -s tests
-python3 scripts/build_site.py
-python3 -m http.server
-```
-
-`build_site.py` builds `kpack.pyz` and every page, and stops on broken links or missing search metadata. `scripts/check_links.py` checks links to other sites. `scripts/render_media.py` redraws the showcase images and needs Chrome, `cwebp` and macOS.
-
-To publish, rebuild, commit the generated files and push. GitHub Pages serves the repository root.
-
----
-
 ## Keywords
 
 android, kotlin, jetpack compose, android cli, android command line tool, android build tool, build apk from command line, kotlin to apk, build android app without android studio, android project generator, android app template, kotlin compose starter, gradle generator, no gradle setup, android emulator cli, start avd from terminal, avd manager, adb, live reload android, watch and rebuild, compose example app, jetpack compose tutorial, compose gestures, android haptics, android sensors, room database example, hilt example, retrofit example, coil image loading, compose navigation, sign apk, release apk, material 3, android for beginners, learn android, python cli, single file tool, open source android apps, droidvault, kpack
