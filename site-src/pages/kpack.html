@@ -1,0 +1,132 @@
+<section class="hero">
+  <div class="wide hero-inner">
+    <div>
+      <h1>Write Kotlin. Skip the Android setup.</h1>
+      <p class="hero-lead">kpack turns a folder of Kotlin Compose code into a running Android app. It writes the Gradle files, manifest, theme and icon, then builds and launches on your emulator.</p>
+      <figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code>wget {{download}}
+python3 kpack.pyz new myapp
+python3 kpack.pyz watch myapp</code></pre></figure>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/site/kpack/docs/install/">Install kpack</a>
+        <a class="button" href="/site/tutorials/first-app/">Build your first app</a>
+      </div>
+      <p class="hero-note">One {{file-size}} file. Free software (GPL). Needs Python 3.11+ and the Android SDK. No wget on your Mac? Use <code>curl -LO</code>.</p>
+    </div>
+    <div class="orbit" aria-hidden="true">
+      <svg class="orbit-ring" viewBox="0 0 100 84.8"><ellipse cx="50" cy="42.4" rx="28" ry="20" stroke-width=".25"/><ellipse cx="50" cy="42.4" rx="41" ry="35" stroke-width=".25"/></svg>
+      <img class="orbit-core" src="/site/kpack-mark.svg" alt="" width="160" height="160">
+      <span class="orbit-item orbit-outer" style="--from:4%;--tint:#ffd35c">room</span>
+      <span class="orbit-item orbit-outer" style="--from:21%;--tint:#a9d0ff">navigation</span>
+      <span class="orbit-item orbit-outer" style="--from:37%;--tint:#ffd35c">camera</span>
+      <span class="orbit-item orbit-outer" style="--from:54%;--tint:#ff9f7d">retrofit</span>
+      <span class="orbit-item orbit-outer" style="--from:71%;--tint:#3ddc84">media3</span>
+      <span class="orbit-item orbit-outer" style="--from:88%;--tint:#c5abff">lottie</span>
+      <span class="orbit-item orbit-inner" style="--from:10%;--tint:#3ddc84">hilt</span>
+      <span class="orbit-item orbit-inner" style="--from:43%;--tint:#a9d0ff">coil</span>
+      <span class="orbit-item orbit-inner" style="--from:76%;--tint:#ffd35c">icons</span>
+    </div>
+  </div>
+</section>
+
+<div class="wide">
+  <ul class="shortcuts">
+    <li><a href="/site/kpack/docs/install/"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#3ddc84"/><path d="M17 8v12m-5-5 5 5 5-5M10 25h14" fill="none" stroke="#111317" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Install kpack</a></li>
+    <li><a href="/site/tutorials/"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#ffd35c"/><path d="M17 12c-2-2-5-2.500-8-2.500V23c3 0 6 .5 8 2.500 2-2 5-2.500 8-2.500V9.500c-3 0-6 .5-8 2.500Zm0 0v13" fill="none" stroke="#111317" stroke-width="2.400" stroke-linejoin="round"/></svg>Android tutorials</a></li>
+    <li><a href="/site/resources/"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#a9d0ff"/><path d="M14 11h-4v13h13v-4M18 10h6v6m0-6-9 9" fill="none" stroke="#111317" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg>Official Android docs</a></li>
+  </ul>
+</div>
+
+<section class="section">
+  <div class="wide">
+    <h2>This is a complete Android app</h2>
+    <p class="section-lead">Two short files. No Gradle scripts, no XML and no activity class.</p>
+    <div class="project">
+      <div>
+        {{code examples/counter/app.toml}}
+        {{code examples/counter/src/App.kt App}}
+      </div>
+      <img class="phone" src="/site/media/screens/counter.webp" alt="The counter app running on a phone, showing Tapped 7 times above a Tap me button" width="720" height="1560" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wide">
+    <h2>You keep the interesting part</h2>
+    <p class="section-lead">Everything on the right is generated for you, and you can open it in Android Studio whenever you like.</p>
+    <div class="ledger">
+      <div class="ledger-yours"><h3>You write</h3><ul><li>app.toml</li><li>src/App.kt</li></ul></div>
+      <div class="ledger-ours"><h3>kpack writes</h3><ul><li>settings.gradle.kts</li><li>build.gradle.kts</li><li>app/build.gradle.kts</li><li>gradle.properties</li><li>local.properties</li><li>gradlew, gradlew.bat</li><li>gradle/wrapper</li><li>AndroidManifest.xml</li><li>MainActivity.kt</li><li>Material 3 theme</li><li>launcher icon</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<figure class="showcase">
+  <img src="/site/media/showcase-watch.webp" alt="Kotlin code, a terminal running kpack watch, and the resulting counter app on a phone" width="2400" height="1080" loading="lazy">
+  <figcaption class="wide">
+    <div><h2>Save the file, see the app</h2><p><code>kpack watch</code> rebuilds, reinstalls and restarts your app after every change. Compile errors point to the line in your own file.</p></div>
+    <a class="button" href="/site/kpack/docs/commands/">See all commands</a>
+  </figcaption>
+</figure>
+
+<section class="section">
+  <div class="wide">
+    <h2>From empty folder to APK</h2>
+    <ul class="cards">
+      <li><div class="card"><h3><code>kpack avds</code></h3><p>Lists the emulators you have installed and shows which are running.</p></div></li>
+      <li><div class="card"><h3><code>kpack run</code></h3><p>Builds the app, starts the emulator you pick, then installs and opens the app.</p></div></li>
+      <li><div class="card"><h3><code>kpack apk</code></h3><p>Builds an APK to share, signed with your own key when you add one.</p></div></li>
+      <li><div class="card"><h3><code>kpack logs</code></h3><p>Follows your app's logs, or shows its last crash.</p></div></li>
+      <li><div class="card"><h3><code>kpack generate</code></h3><p>Writes the full project, ready to open in Android Studio.</p></div></li>
+      <li><div class="card"><h3><code>kpack doctor</code></h3><p>Checks your SDK, JDK and emulators, and says what is missing.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<figure class="showcase">
+  <img src="/site/media/showcase-gallery.webp" alt="A photo gallery app next to its app.toml and Retrofit service code" width="2400" height="1080" loading="lazy">
+  <figcaption class="wide">
+    <div><h2>Add a library by its name</h2><p>Write <code>"retrofit"</code> and kpack brings the right libraries, versions, Gradle plugins and permissions. If your code imports a package you forgot to list, kpack tells you its name.</p></div>
+    <a class="button" href="/site/tutorials/rest-api-images/">Build this app</a>
+  </figcaption>
+</figure>
+
+<section class="section section-tint">
+  <div class="wide">
+    <h2>{{package-count}} packages, versions already matched</h2>
+    <p class="section-lead">Each name was built together with all the others. Anything else can be added as <code>group:artifact:version</code>.</p>
+    {{package-cloud}}
+  </div>
+</section>
+
+<figure class="showcase">
+  <img src="/site/media/showcase-touch.webp" alt="Four screens of the Touch Lab example: a long press menu, multi-finger painting, tilt and shake demos, and phone features" width="2400" height="1080" loading="lazy">
+  <figcaption class="wide">
+    <div><h2>Use what phones do best</h2><p>Touch Lab is an example with 14 small demos: gestures, haptics, motion sensors, camera, voice, fingerprint, notifications and launcher shortcuts.</p></div>
+    <a class="button" href="/site/apps/">Explore the examples</a>
+  </figcaption>
+</figure>
+
+<section class="section">
+  <div class="wide">
+    <h2>Learn Android as you build</h2>
+    <p class="section-lead">Short tutorials with code taken from apps that compile, each ending with links to the official documentation.</p>
+    {{tutorial-cards}}
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wide">
+    <h2>Questions people ask</h2>
+    {{faq-highlights}}
+    <p class="section-lead"><a href="/site/kpack/faq/">Read all questions</a></p>
+  </div>
+</section>
+
+<section class="section closing">
+  <div class="wide">
+    <h2>Your first app is three commands away</h2>
+    <p class="section-lead">Download one file and run it. There is no account and nothing else to install from kpack.</p>
+    <a class="button button-primary" href="/site/kpack/docs/install/">Install kpack</a><a class="button" href="{{repository}}">View on GitHub</a>
+  </div>
+</section>

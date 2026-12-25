@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kpack FAQ: Android Apps without the Setup</title>
+<meta name="description" content="Answers about building Android apps without opening Android Studio: requirements, systems, licensing, Google Play, real phones and moving to Gradle.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/kpack/faq/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="kpack FAQ: Android Apps without the Setup">
+<meta property="og:description" content="Answers about building Android apps without opening Android Studio: requirements, systems, licensing, Google Play, real phones and moving to Gradle.">
+<meta property="og:url" content="https://droidvault.github.io/site/kpack/faq/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/kpack-social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="kpack: Android apps from just your Kotlin code">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "@id": "https://droidvault.github.io/site/kpack/faq/#page", "url": "https://droidvault.github.io/site/kpack/faq/", "name": "kpack FAQ: Android Apps without the Setup", "description": "Answers about building Android apps without opening Android Studio: requirements, systems, licensing, Google Play, real phones and moving to Gradle.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}, "mainEntity": [{"@type": "Question", "name": "Can I build an Android app without opening Android Studio?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You need Android Studio installed once, because it brings the Android SDK, a JDK and the emulator. After that you can write Kotlin in any editor and use kpack from the terminal to build, run and package the app."}}, {"@type": "Question", "name": "Do I need to know Gradle?", "acceptedAnswer": {"@type": "Answer", "text": "No. kpack writes every Gradle file from your app.toml. If you want to learn how those files work, the Gradle tutorial explains each one."}}, {"@type": "Question", "name": "Is kpack free, and who owns the apps I make?", "acceptedAnswer": {"@type": "Answer", "text": "kpack is free software under the GNU GPL, version 2 or later. Apps you make with it are entirely yours: an exception in the license notice lets you publish or sell them under any terms. The example apps are GPL, so if you share an app that includes their code, that app must be GPL too."}}, {"@type": "Question", "name": "Can I move my app to Android Studio later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Run kpack generate with an output folder and open that folder in Android Studio. It is a standard Gradle project and no longer needs kpack."}}, {"@type": "Question", "name": "Which systems does kpack run on?", "acceptedAnswer": {"@type": "Answer", "text": "kpack is tested on macOS. It also has support for Linux and Windows, but those have not been tested yet, so please report anything that goes wrong."}}, {"@type": "Question", "name": "Why does the first build take minutes?", "acceptedAnswer": {"@type": "Answer", "text": "Gradle downloads itself, the Android build plugin and your libraries the first time. They are cached, so later builds usually take seconds."}}, {"@type": "Question", "name": "Is kpack watch the same as hot reload?", "acceptedAnswer": {"@type": "Answer", "text": "No. It rebuilds, reinstalls and restarts the app, so the screen you were on is not kept. Data saved on the phone stays."}}, {"@type": "Question", "name": "Can I use a real phone?", "acceptedAnswer": {"@type": "Answer", "text": "kpack run and kpack watch work with emulators only. For a real phone, build a file with kpack apk and install it with adb install, or copy it to the phone."}}, {"@type": "Question", "name": "Can I publish to Google Play?", "acceptedAnswer": {"@type": "Answer", "text": "Google Play asks for an Android App Bundle for new apps, and kpack apk makes APKs. Run kpack generate, then use Gradle's bundleRelease task in the generated folder. The release tutorial shows the steps."}}, {"@type": "Question", "name": "Does kpack support Firebase, services or home screen widgets?", "acceptedAnswer": {"@type": "Answer", "text": "Not through app.toml. These need extra files or manifest entries. Use kpack generate and add them in Android Studio."}}, {"@type": "Question", "name": "Why do network requests fail with 'Trust anchor for certification path not found'?", "acceptedAnswer": {"@type": "Answer", "text": "Your network is probably inspecting HTTPS traffic, which is common in offices. The emulator does not trust the company certificate, so requests fail. Try another network, or ask your IT team how to add the certificate to a test device."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "kpack", "item": "https://droidvault.github.io/site/kpack/"}, {"@type": "ListItem", "position": 3, "name": "kpack FAQ", "item": "https://droidvault.github.io/site/kpack/faq/"}]}]}</script>
+</head>
+<body class="page-plain">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<article class="prose narrow">
+<h1>Questions about kpack</h1>
+<p>Short answers about what kpack does, what it needs and where it stops.</p>
+<div class="faq-list"><details><summary>Can I build an Android app without opening Android Studio?</summary><p>Yes. You need Android Studio installed once, because it brings the Android SDK, a JDK and the emulator. After that you can write Kotlin in any editor and use kpack from the terminal to build, run and package the app.</p></details><details><summary>Do I need to know Gradle?</summary><p>No. kpack writes every Gradle file from your app.toml. If you want to learn how those files work, the Gradle tutorial explains each one.</p></details><details><summary>Is kpack free, and who owns the apps I make?</summary><p>kpack is free software under the GNU GPL, version 2 or later. Apps you make with it are entirely yours: an exception in the license notice lets you publish or sell them under any terms. The example apps are GPL, so if you share an app that includes their code, that app must be GPL too.</p></details><details><summary>Can I move my app to Android Studio later?</summary><p>Yes. Run kpack generate with an output folder and open that folder in Android Studio. It is a standard Gradle project and no longer needs kpack.</p></details><details><summary>Which systems does kpack run on?</summary><p>kpack is tested on macOS. It also has support for Linux and Windows, but those have not been tested yet, so please report anything that goes wrong.</p></details><details><summary>Why does the first build take minutes?</summary><p>Gradle downloads itself, the Android build plugin and your libraries the first time. They are cached, so later builds usually take seconds.</p></details><details><summary>Is kpack watch the same as hot reload?</summary><p>No. It rebuilds, reinstalls and restarts the app, so the screen you were on is not kept. Data saved on the phone stays.</p></details><details><summary>Can I use a real phone?</summary><p>kpack run and kpack watch work with emulators only. For a real phone, build a file with kpack apk and install it with adb install, or copy it to the phone.</p></details><details><summary>Can I publish to Google Play?</summary><p>Google Play asks for an Android App Bundle for new apps, and kpack apk makes APKs. Run kpack generate, then use Gradle&#x27;s bundleRelease task in the generated folder. The release tutorial shows the steps.</p></details><details><summary>Does kpack support Firebase, services or home screen widgets?</summary><p>Not through app.toml. These need extra files or manifest entries. Use kpack generate and add them in Android Studio.</p></details><details><summary>Why do network requests fail with &#x27;Trust anchor for certification path not found&#x27;?</summary><p>Your network is probably inspecting HTTPS traffic, which is common in offices. The emulator does not trust the company certificate, so requests fail. Try another network, or ask your IT team how to add the certificate to a test device.</p></details></div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

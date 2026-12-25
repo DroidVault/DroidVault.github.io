@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kpack: Build Android Apps from Just Your Kotlin Code</title>
+<meta name="description" content="Write Kotlin Compose code and one small config file. kpack creates the Android project, builds the APK and runs it on your emulator. One free Python file.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/kpack/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="kpack: Build Android Apps from Just Your Kotlin Code">
+<meta property="og:description" content="Write Kotlin Compose code and one small config file. kpack creates the Android project, builds the APK and runs it on your emulator. One free Python file.">
+<meta property="og:url" content="https://droidvault.github.io/site/kpack/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/kpack-social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="kpack: Android apps from just your Kotlin code">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://droidvault.github.io/site/kpack/#page", "url": "https://droidvault.github.io/site/kpack/", "name": "kpack: Build Android Apps from Just Your Kotlin Code", "description": "Write Kotlin Compose code and one small config file. kpack creates the Android project, builds the APK and runs it on your emulator. One free Python file.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "kpack", "item": "https://droidvault.github.io/site/kpack/"}]}, {"@type": "SoftwareApplication", "name": "kpack", "description": "Write Kotlin Compose code and one small config file. kpack creates the Android project, builds the APK and runs it on your emulator. One free Python file.", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux, Windows", "softwareVersion": "0.1.0", "downloadUrl": "https://droidvault.github.io/kpack.pyz", "codeRepository": "https://github.com/DroidVault/DroidVault.github.io", "license": "https://spdx.org/licenses/GPL-2.0-or-later.html", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://droidvault.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+</head>
+<body class="page-plain">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav aria-current="page" href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wide hero-inner">
+    <div>
+      <h1>Write Kotlin. Skip the Android setup.</h1>
+      <p class="hero-lead">kpack turns a folder of Kotlin Compose code into a running Android app. It writes the Gradle files, manifest, theme and icon, then builds and launches on your emulator.</p>
+      <figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code>wget https://droidvault.github.io/kpack.pyz
+python3 kpack.pyz new myapp
+python3 kpack.pyz watch myapp</code></pre></figure>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/site/kpack/docs/install/">Install kpack</a>
+        <a class="button" href="/site/tutorials/first-app/">Build your first app</a>
+      </div>
+      <p class="hero-note">One 82 KB file. Free software (GPL). Needs Python 3.11+ and the Android SDK. No wget on your Mac? Use <code>curl -LO</code>.</p>
+    </div>
+    <div class="orbit" aria-hidden="true">
+      <svg class="orbit-ring" viewBox="0 0 100 84.8"><ellipse cx="50" cy="42.4" rx="28" ry="20" stroke-width=".25"/><ellipse cx="50" cy="42.4" rx="41" ry="35" stroke-width=".25"/></svg>
+      <img class="orbit-core" src="/site/kpack-mark.svg" alt="" width="160" height="160">
+      <span class="orbit-item orbit-outer" style="--from:4%;--tint:#ffd35c">room</span>
+      <span class="orbit-item orbit-outer" style="--from:21%;--tint:#a9d0ff">navigation</span>
+      <span class="orbit-item orbit-outer" style="--from:37%;--tint:#ffd35c">camera</span>
+      <span class="orbit-item orbit-outer" style="--from:54%;--tint:#ff9f7d">retrofit</span>
+      <span class="orbit-item orbit-outer" style="--from:71%;--tint:#3ddc84">media3</span>
+      <span class="orbit-item orbit-outer" style="--from:88%;--tint:#c5abff">lottie</span>
+      <span class="orbit-item orbit-inner" style="--from:10%;--tint:#3ddc84">hilt</span>
+      <span class="orbit-item orbit-inner" style="--from:43%;--tint:#a9d0ff">coil</span>
+      <span class="orbit-item orbit-inner" style="--from:76%;--tint:#ffd35c">icons</span>
+    </div>
+  </div>
+</section>
+
+<div class="wide">
+  <ul class="shortcuts">
+    <li><a href="/site/kpack/docs/install/"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#3ddc84"/><path d="M17 8v12m-5-5 5 5 5-5M10 25h14" fill="none" stroke="#111317" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Install kpack</a></li>
+    <li><a href="/site/tutorials/"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#ffd35c"/><path d="M17 12c-2-2-5-2.500-8-2.500V23c3 0 6 .5 8 2.500 2-2 5-2.500 8-2.500V9.500c-3 0-6 .5-8 2.500Zm0 0v13" fill="none" stroke="#111317" stroke-width="2.400" stroke-linejoin="round"/></svg>Android tutorials</a></li>
+    <li><a href="/site/resources/"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#a9d0ff"/><path d="M14 11h-4v13h13v-4M18 10h6v6m0-6-9 9" fill="none" stroke="#111317" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg>Official Android docs</a></li>
+  </ul>
+</div>
+
+<section class="section">
+  <div class="wide">
+    <h2>This is a complete Android app</h2>
+    <p class="section-lead">Two short files. No Gradle scripts, no XML and no activity class.</p>
+    <div class="project">
+      <div>
+        <figure class="code" data-language="toml"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/counter/app.toml">counter/app.toml</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-type">name</span> = <span class="token-string">&quot;counter&quot;</span>
+<span class="token-type">id</span> = <span class="token-string">&quot;com.example.counter&quot;</span>
+<span class="token-type">version</span> = <span class="token-string">&quot;1.0.0&quot;</span>
+<span class="token-type">packages</span> = []</code></pre></figure>
+        <figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/counter/src/App.kt">counter/src/App.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Composable</span>
+<span class="token-keyword">fun</span> <span class="token-type">App</span>() {
+    <span class="token-keyword">var</span> tapCount <span class="token-keyword">by</span> rememberSaveable { mutableIntStateOf(<span class="token-number">0</span>) }
+
+    <span class="token-type">Column</span>(
+        modifier = <span class="token-type">Modifier</span>.fillMaxSize(),
+        verticalArrangement = <span class="token-type">Arrangement</span>.spacedBy(<span class="token-number">16.</span>dp, <span class="token-type">Alignment</span>.<span class="token-type">CenterVertically</span>),
+        horizontalAlignment = <span class="token-type">Alignment</span>.<span class="token-type">CenterHorizontally</span>,
+    ) {
+        <span class="token-type">Text</span>(<span class="token-string">&quot;Tapped $tapCount times&quot;</span>, style = <span class="token-type">MaterialTheme</span>.typography.headlineMedium)
+        <span class="token-type">Button</span>(onClick = { tapCount++ }) {
+            <span class="token-type">Text</span>(<span class="token-string">&quot;Tap me&quot;</span>)
+        }
+    }
+}</code></pre></figure>
+      </div>
+      <img class="phone" src="/site/media/screens/counter.webp" alt="The counter app running on a phone, showing Tapped 7 times above a Tap me button" width="720" height="1560" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wide">
+    <h2>You keep the interesting part</h2>
+    <p class="section-lead">Everything on the right is generated for you, and you can open it in Android Studio whenever you like.</p>
+    <div class="ledger">
+      <div class="ledger-yours"><h3>You write</h3><ul><li>app.toml</li><li>src/App.kt</li></ul></div>
+      <div class="ledger-ours"><h3>kpack writes</h3><ul><li>settings.gradle.kts</li><li>build.gradle.kts</li><li>app/build.gradle.kts</li><li>gradle.properties</li><li>local.properties</li><li>gradlew, gradlew.bat</li><li>gradle/wrapper</li><li>AndroidManifest.xml</li><li>MainActivity.kt</li><li>Material 3 theme</li><li>launcher icon</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<figure class="showcase">
+  <img src="/site/media/showcase-watch.webp" alt="Kotlin code, a terminal running kpack watch, and the resulting counter app on a phone" width="2400" height="1080" loading="lazy">
+  <figcaption class="wide">
+    <div><h2>Save the file, see the app</h2><p><code>kpack watch</code> rebuilds, reinstalls and restarts your app after every change. Compile errors point to the line in your own file.</p></div>
+    <a class="button" href="/site/kpack/docs/commands/">See all commands</a>
+  </figcaption>
+</figure>
+
+<section class="section">
+  <div class="wide">
+    <h2>From empty folder to APK</h2>
+    <ul class="cards">
+      <li><div class="card"><h3><code>kpack avds</code></h3><p>Lists the emulators you have installed and shows which are running.</p></div></li>
+      <li><div class="card"><h3><code>kpack run</code></h3><p>Builds the app, starts the emulator you pick, then installs and opens the app.</p></div></li>
+      <li><div class="card"><h3><code>kpack apk</code></h3><p>Builds an APK to share, signed with your own key when you add one.</p></div></li>
+      <li><div class="card"><h3><code>kpack logs</code></h3><p>Follows your app's logs, or shows its last crash.</p></div></li>
+      <li><div class="card"><h3><code>kpack generate</code></h3><p>Writes the full project, ready to open in Android Studio.</p></div></li>
+      <li><div class="card"><h3><code>kpack doctor</code></h3><p>Checks your SDK, JDK and emulators, and says what is missing.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<figure class="showcase">
+  <img src="/site/media/showcase-gallery.webp" alt="A photo gallery app next to its app.toml and Retrofit service code" width="2400" height="1080" loading="lazy">
+  <figcaption class="wide">
+    <div><h2>Add a library by its name</h2><p>Write <code>"retrofit"</code> and kpack brings the right libraries, versions, Gradle plugins and permissions. If your code imports a package you forgot to list, kpack tells you its name.</p></div>
+    <a class="button" href="/site/tutorials/rest-api-images/">Build this app</a>
+  </figcaption>
+</figure>
+
+<section class="section section-tint">
+  <div class="wide">
+    <h2>25 packages, versions already matched</h2>
+    <p class="section-lead">Each name was built together with all the others. Anything else can be added as <code>group:artifact:version</code>.</p>
+    <ul class="package-cloud"><li><a href="/site/kpack/docs/packages/#navigation">navigation</a></li><li><a href="/site/kpack/docs/packages/#icons">icons</a></li><li><a href="/site/kpack/docs/packages/#constraintlayout">constraintlayout</a></li><li><a href="/site/kpack/docs/packages/#coroutines">coroutines</a></li><li><a href="/site/kpack/docs/packages/#serialization">serialization</a></li><li><a href="/site/kpack/docs/packages/#datetime">datetime</a></li><li><a href="/site/kpack/docs/packages/#coil">coil</a></li><li><a href="/site/kpack/docs/packages/#lottie">lottie</a></li><li><a href="/site/kpack/docs/packages/#okhttp">okhttp</a></li><li><a href="/site/kpack/docs/packages/#retrofit">retrofit</a></li><li><a href="/site/kpack/docs/packages/#ktor">ktor</a></li><li><a href="/site/kpack/docs/packages/#gson">gson</a></li><li><a href="/site/kpack/docs/packages/#room">room</a></li><li><a href="/site/kpack/docs/packages/#datastore">datastore</a></li><li><a href="/site/kpack/docs/packages/#paging">paging</a></li><li><a href="/site/kpack/docs/packages/#workmanager">workmanager</a></li><li><a href="/site/kpack/docs/packages/#hilt">hilt</a></li><li><a href="/site/kpack/docs/packages/#koin">koin</a></li><li><a href="/site/kpack/docs/packages/#media3">media3</a></li><li><a href="/site/kpack/docs/packages/#camera">camera</a></li><li><a href="/site/kpack/docs/packages/#permissions">permissions</a></li><li><a href="/site/kpack/docs/packages/#location">location</a></li><li><a href="/site/kpack/docs/packages/#maps">maps</a></li><li><a href="/site/kpack/docs/packages/#browser">browser</a></li><li><a href="/site/kpack/docs/packages/#timber">timber</a></li></ul>
+  </div>
+</section>
+
+<figure class="showcase">
+  <img src="/site/media/showcase-touch.webp" alt="Four screens of the Touch Lab example: a long press menu, multi-finger painting, tilt and shake demos, and phone features" width="2400" height="1080" loading="lazy">
+  <figcaption class="wide">
+    <div><h2>Use what phones do best</h2><p>Touch Lab is an example with 14 small demos: gestures, haptics, motion sensors, camera, voice, fingerprint, notifications and launcher shortcuts.</p></div>
+    <a class="button" href="/site/apps/">Explore the examples</a>
+  </figcaption>
+</figure>
+
+<section class="section">
+  <div class="wide">
+    <h2>Learn Android as you build</h2>
+    <p class="section-lead">Short tutorials with code taken from apps that compile, each ending with links to the official documentation.</p>
+    <ul class="cards"><li><a class="card" href="/site/tutorials/first-app/"><span class="label label-start-here">Start here</span><h3>Your first Android app</h3><p>Make a Kotlin Compose Android app from the terminal: install the tools, create the app, run it on an emulator and change it while it runs.</p></a></li><li><a class="card" href="/site/tutorials/compose-basics/"><span class="label label-compose">Compose</span><h3>Jetpack Compose basics</h3><p>Learn Jetpack Compose with small working examples: composable functions, remember and rememberSaveable, columns, modifiers, lists and text input.</p></a></li><li><a class="card" href="/site/tutorials/navigation/"><span class="label label-compose">Compose</span><h3>Move between screens</h3><p>Add screens to a Compose app with NavHost and type-safe serializable routes. Navigate forward, go back and pass arguments between screens in Kotlin.</p></a></li><li><a class="card" href="/site/tutorials/room-database/"><span class="label label-data">Data</span><h3>Save data with Room</h3><p>Store data on the phone with Room. Define an entity, DAO and database, provide them with Hilt, and show live results in a Jetpack Compose list.</p></a></li><li><a class="card" href="/site/tutorials/rest-api-images/"><span class="label label-data">Data</span><h3>Load a REST API and images</h3><p>Fetch JSON with Retrofit, keep loading and error states in a ViewModel, and show a grid of remote images with Coil in a Jetpack Compose Android app.</p></a></li><li><a class="card" href="/site/tutorials/touch-gestures/"><span class="label label-device">Device</span><h3>Touch gestures and haptics</h3><p>Add long press menus, swipe to dismiss, drag to reorder, pinch to zoom and multi-touch drawing with haptic feedback to a Jetpack Compose app.</p></a></li><li><a class="card" href="/site/tutorials/sensors/"><span class="label label-device">Device</span><h3>Tilt, shake and other sensors</h3><p>Read the accelerometer, rotation vector and proximity sensor in Jetpack Compose with one lifecycle-aware helper, and test sensors on the emulator.</p></a></li><li><a class="card" href="/site/tutorials/shortcuts-notifications/"><span class="label label-device">Device</span><h3>App shortcuts and notifications</h3><p>Add long press launcher shortcuts and notifications that open a chosen screen, ask for notification permission, and handle the intent in Compose.</p></a></li><li><a class="card" href="/site/tutorials/emulator-adb/"><span class="label label-tools">Tools</span><h3>Emulator and adb commands</h3><p>List and start AVDs from the terminal, install an APK with adb, read logcat, take screenshots, send taps and simulate sensors on the Android emulator.</p></a></li><li><a class="card" href="/site/tutorials/gradle-files/"><span class="label label-tools">Tools</span><h3>Android Gradle files explained</h3><p>What settings.gradle.kts, build.gradle.kts, the Gradle wrapper and AndroidManifest.xml do in a Kotlin Compose project, and which versions must match.</p></a></li><li><a class="card" href="/site/tutorials/release-apk/"><span class="label label-publish">Publish</span><h3>Sign and release your app</h3><p>Create a keystore with keytool, build a signed and minified release APK, and make the Android App Bundle that Google Play asks for, all from the terminal.</p></a></li></ul>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wide">
+    <h2>Questions people ask</h2>
+    <div class="faq-list"><details><summary>Can I build an Android app without opening Android Studio?</summary><p>Yes. You need Android Studio installed once, because it brings the Android SDK, a JDK and the emulator. After that you can write Kotlin in any editor and use kpack from the terminal to build, run and package the app.</p></details><details><summary>Do I need to know Gradle?</summary><p>No. kpack writes every Gradle file from your app.toml. If you want to learn how those files work, the Gradle tutorial explains each one.</p></details><details><summary>Is kpack free, and who owns the apps I make?</summary><p>kpack is free software under the GNU GPL, version 2 or later. Apps you make with it are entirely yours: an exception in the license notice lets you publish or sell them under any terms. The example apps are GPL, so if you share an app that includes their code, that app must be GPL too.</p></details><details><summary>Can I move my app to Android Studio later?</summary><p>Yes. Run kpack generate with an output folder and open that folder in Android Studio. It is a standard Gradle project and no longer needs kpack.</p></details></div>
+    <p class="section-lead"><a href="/site/kpack/faq/">Read all questions</a></p>
+  </div>
+</section>
+
+<section class="section closing">
+  <div class="wide">
+    <h2>Your first app is three commands away</h2>
+    <p class="section-lead">Download one file and run it. There is no account and nothing else to install from kpack.</p>
+    <a class="button button-primary" href="/site/kpack/docs/install/">Install kpack</a><a class="button" href="https://github.com/DroidVault/DroidVault.github.io">View on GitHub</a>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

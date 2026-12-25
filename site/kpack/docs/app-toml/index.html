@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>app.toml Reference for kpack Android Apps</title>
+<meta name="description" content="All app.toml settings with defaults: name, id, version, SDK levels, packages, extra dependencies, permissions, manifest metadata and release signing.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/kpack/docs/app-toml/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="app.toml Reference for kpack Android Apps">
+<meta property="og:description" content="All app.toml settings with defaults: name, id, version, SDK levels, packages, extra dependencies, permissions, manifest metadata and release signing.">
+<meta property="og:url" content="https://droidvault.github.io/site/kpack/docs/app-toml/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/kpack-social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="kpack: Android apps from just your Kotlin code">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://droidvault.github.io/site/kpack/docs/app-toml/#page", "url": "https://droidvault.github.io/site/kpack/docs/app-toml/", "name": "app.toml Reference for kpack Android Apps", "description": "All app.toml settings with defaults: name, id, version, SDK levels, packages, extra dependencies, permissions, manifest metadata and release signing.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}, "headline": "app.toml Reference for kpack Android Apps", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://droidvault.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12-24", "image": "https://droidvault.github.io/site/media/kpack-social-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "kpack", "item": "https://droidvault.github.io/site/kpack/"}, {"@type": "ListItem", "position": 3, "name": "app.toml", "item": "https://droidvault.github.io/site/kpack/docs/app-toml/"}]}]}</script>
+</head>
+<body class="page-docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="reading"><nav class="sidebar" aria-label="kpack docs"><details open><summary>kpack docs</summary><ul><li><a data-nav href="/site/kpack/docs/install/">Install</a></li><li><a data-nav href="/site/kpack/docs/commands/">Commands</a></li><li><a data-nav aria-current="page" href="/site/kpack/docs/app-toml/">app.toml</a></li><li><a data-nav href="/site/kpack/docs/packages/">Packages</a></li><li><a data-nav href="/site/kpack/docs/project-layout/">Project layout</a></li></ul></details></nav><article class="prose"><h1 id="app-toml">app.toml</h1>
+<p>One small file describes your app. Only <code>name</code> and <code>id</code> are required.</p>
+<h2 id="a-full-example">A full example</h2>
+<figure class="code" data-language="toml"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-type">name</span> = <span class="token-string">&quot;My Notes&quot;</span>
+<span class="token-type">id</span> = <span class="token-string">&quot;com.example.notes&quot;</span>
+<span class="token-type">version</span> = <span class="token-string">&quot;1.0.0&quot;</span>
+<span class="token-type">version_code</span> = <span class="token-number">1</span>
+<span class="token-type">min_sdk</span> = <span class="token-number">26</span>
+<span class="token-type">target_sdk</span> = <span class="token-number">36</span>
+<span class="token-type">entry</span> = <span class="token-string">&quot;App&quot;</span>
+<span class="token-type">packages</span> = [<span class="token-string">&quot;navigation&quot;</span>, <span class="token-string">&quot;room&quot;</span>, <span class="token-string">&quot;coil@3.7.0&quot;</span>]
+<span class="token-type">dependencies</span> = [<span class="token-string">&quot;com.google.zxing:core:3.6.0&quot;</span>]
+<span class="token-type">permissions</span> = [<span class="token-string">&quot;camera&quot;</span>, <span class="token-string">&quot;android.permission.VIBRATE&quot;</span>]
+
+<span class="token-keyword">[metadata]</span>
+<span class="token-type">&quot;com.google.android.geo.API_KEY&quot;</span> = <span class="token-string">&quot;your key&quot;</span>
+
+<span class="token-keyword">[release]</span>
+<span class="token-type">minify</span> = <span class="token-number">true</span>
+<span class="token-type">keystore</span> = <span class="token-string">&quot;release.jks&quot;</span>
+<span class="token-type">key_alias</span> = <span class="token-string">&quot;upload&quot;</span></code></pre></figure>
+<h2 id="settings">Settings</h2>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>name</code></td><td>required</td><td>The name under the launcher icon</td></tr><tr><td><code>id</code></td><td>required</td><td>Unique app id, such as <code>com.example.notes</code></td></tr><tr><td><code>version</code></td><td><code>1.0.0</code></td><td>The version people see</td></tr><tr><td><code>version_code</code></td><td><code>1</code></td><td>A whole number that must grow with each release</td></tr><tr><td><code>min_sdk</code></td><td><code>26</code></td><td>Oldest Android version supported; 26 is Android 8</td></tr><tr><td><code>target_sdk</code></td><td><code>36</code></td><td>The Android version your app is designed for</td></tr><tr><td><code>entry</code></td><td><code>App</code></td><td>Name of the composable that starts the app</td></tr><tr><td><code>packages</code></td><td>none</td><td><a href="/site/kpack/docs/packages/">Known packages</a> by name</td></tr><tr><td><code>dependencies</code></td><td>none</td><td>Any other library as <code>group:artifact:version</code></td></tr><tr><td><code>permissions</code></td><td>none</td><td>Android permissions</td></tr></tbody></table></div>
+<h2 id="packages-and-versions">Packages and versions</h2>
+<p>A package name adds its libraries along with the Gradle plugins, code generators and permissions they need. To use another version, add it after an <code>@</code>:</p>
+<figure class="code" data-language="toml"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-type">packages</span> = [<span class="token-string">&quot;room@2.8.4&quot;</span>]</code></pre></figure>
+<h2 id="permissions">Permissions</h2>
+<p>Short names work for Android's own permissions, so <code>&quot;camera&quot;</code> means <code>android.permission.CAMERA</code>. Write the full name for anything else. Some permissions, such as camera and location, also need you to <a href="https://developer.android.com/training/permissions/requesting">ask the person at runtime</a>.</p>
+<h2 id="metadata">Metadata</h2>
+<p>Entries in <code>[metadata]</code> become <code>meta-data</code> in the Android manifest. Libraries such as Google Maps read their API key from there. Put quotes around names that contain dots.</p>
+<h2 id="release">Release</h2>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Setting</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>minify</code></td><td>Shrink the app and remove unused code</td></tr><tr><td><code>keystore</code></td><td>Path to your keystore, relative to the app folder</td></tr><tr><td><code>key_alias</code></td><td>Name of the key inside the keystore</td></tr></tbody></table></div>
+<p>Passwords never go in this file. Set <code>KPACK_KEYSTORE_PASSWORD</code> instead. The <a href="/site/tutorials/release-apk/">release tutorial</a> walks through it.</p>
+<h2 id="when-something-is-wrong">When something is wrong</h2>
+<p>kpack checks the file before building. A misspelled setting or package gets a suggestion:</p>
+<figure class="code" data-language=""><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code>error: Unknown package &#x27;retrofitt&#x27;. Did you mean &#x27;retrofit&#x27;? Run &#x27;kpack packages&#x27; to list them.</code></pre></figure><nav class="neighbors" aria-label="More pages"><a class="previous" href="/site/kpack/docs/commands/"><span>Previous</span>Commands</a><a class="next" href="/site/kpack/docs/packages/"><span>Next</span>Packages</a></nav></article><nav class="contents" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#a-full-example">A full example</a></li><li><a href="#settings">Settings</a></li><li><a href="#packages-and-versions">Packages and versions</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#metadata">Metadata</a></li><li><a href="#release">Release</a></li><li><a href="#when-something-is-wrong">When something is wrong</a></li></ul></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

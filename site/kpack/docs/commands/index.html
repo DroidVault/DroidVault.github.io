@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kpack Commands: run, watch, apk, generate and More</title>
+<meta name="description" content="Every kpack command and option: create an app, list AVDs, run on an emulator, rebuild on save, make APKs, read logs and export the Gradle project.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/kpack/docs/commands/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="kpack Commands: run, watch, apk, generate and More">
+<meta property="og:description" content="Every kpack command and option: create an app, list AVDs, run on an emulator, rebuild on save, make APKs, read logs and export the Gradle project.">
+<meta property="og:url" content="https://droidvault.github.io/site/kpack/docs/commands/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/kpack-social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="kpack: Android apps from just your Kotlin code">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://droidvault.github.io/site/kpack/docs/commands/#page", "url": "https://droidvault.github.io/site/kpack/docs/commands/", "name": "kpack Commands: run, watch, apk, generate and More", "description": "Every kpack command and option: create an app, list AVDs, run on an emulator, rebuild on save, make APKs, read logs and export the Gradle project.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}, "headline": "kpack Commands: run, watch, apk, generate and More", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://droidvault.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12-24", "image": "https://droidvault.github.io/site/media/kpack-social-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "kpack", "item": "https://droidvault.github.io/site/kpack/"}, {"@type": "ListItem", "position": 3, "name": "Commands", "item": "https://droidvault.github.io/site/kpack/docs/commands/"}]}]}</script>
+</head>
+<body class="page-docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="reading"><nav class="sidebar" aria-label="kpack docs"><details open><summary>kpack docs</summary><ul><li><a data-nav href="/site/kpack/docs/install/">Install</a></li><li><a data-nav aria-current="page" href="/site/kpack/docs/commands/">Commands</a></li><li><a data-nav href="/site/kpack/docs/app-toml/">app.toml</a></li><li><a data-nav href="/site/kpack/docs/packages/">Packages</a></li><li><a data-nav href="/site/kpack/docs/project-layout/">Project layout</a></li></ul></details></nav><article class="prose"><h1 id="commands">Commands</h1>
+<p>Every command that takes an app folder uses the current folder if you leave it out.</p>
+<h2 id="create-an-app">Create an app</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> new myapp
+<span class="token-keyword">kpack</span> new myapp <span class="token-annotation">--id</span> com.yourname.myapp</code></pre></figure>
+<p>Creates <code>app.toml</code>, <code>src/App.kt</code> and a <code>.gitignore</code>. The id identifies your app on a phone, so choose one you will keep.</p>
+<h2 id="run-on-an-emulator">Run on an emulator</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> run myapp
+<span class="token-keyword">kpack</span> run myapp <span class="token-annotation">--avd</span> Pixel_7_Pro</code></pre></figure>
+<p>Builds the app, starts the emulator if needed, then installs and opens the app. Without <code>--avd</code>, kpack uses the emulator that is already running, or asks you to pick one.</p>
+<h2 id="rebuild-on-every-change">Rebuild on every change</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> watch myapp</code></pre></figure>
+<p>Does the same as <code>run</code>, then watches your Kotlin files, <code>app.toml</code>, resources, assets and icon. After each change it rebuilds, reinstalls and restarts the app. If the build fails, it shows the error and waits for your next change.</p>
+<h2 id="list-emulators">List emulators</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> avds</code></pre></figure>
+<h2 id="build-an-apk">Build an APK</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> apk myapp
+<span class="token-keyword">kpack</span> apk myapp <span class="token-annotation">--release</span>
+<span class="token-keyword">kpack</span> apk myapp <span class="token-annotation">-o</span> ~/Desktop/myapp.apk</code></pre></figure>
+<p>APKs go to the app's <code>dist</code> folder. See <a href="/site/tutorials/release-apk/">Sign and release your app</a> before you share a release build.</p>
+<h2 id="read-logs">Read logs</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> logs myapp</code></pre></figure>
+<p>Follows the logs of the running app. If the app is not running, it shows the most recent crashes on the emulator.</p>
+<h2 id="export-the-android-project">Export the Android project</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> generate myapp <span class="token-annotation">-o</span> myapp-android</code></pre></figure>
+<p>Writes a standard Gradle project that opens in Android Studio. Running it again overwrites the generated files, so make lasting changes in your app folder. kpack refuses to write into a non-empty folder it did not create.</p>
+<h2 id="find-packages">Find packages</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> packages
+<span class="token-keyword">kpack</span> packages image</code></pre></figure>
+<h2 id="check-your-setup">Check your setup</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> doctor</code></pre></figure>
+<h2 id="options">Options</h2>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Option</th><th scope="col">Works with</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><code>--avd NAME</code></td><td>run, watch, logs</td><td>Use this emulator</td></tr><tr><td><code>--headless</code></td><td>run, watch</td><td>Start the emulator without a window</td></tr><tr><td><code>--release</code></td><td>run, watch, apk</td><td>Build the release variant</td></tr><tr><td><code>--verbose</code></td><td>run, watch, apk</td><td>Show everything Gradle prints</td></tr><tr><td><code>-o PATH</code></td><td>apk, generate</td><td>Choose where the result goes</td></tr></tbody></table></div>
+<h2 id="environment-variables">Environment variables</h2>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Variable</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td><code>ANDROID_HOME</code></td><td>Where your Android SDK is</td></tr><tr><td><code>KPACK_JAVA_HOME</code></td><td>Which JDK to use, version 17 to 25</td></tr><tr><td><code>KPACK_KEYSTORE_PASSWORD</code></td><td>Password of your release keystore</td></tr><tr><td><code>KPACK_KEY_PASSWORD</code></td><td>Password of the key, if it differs</td></tr></tbody></table></div><nav class="neighbors" aria-label="More pages"><a class="previous" href="/site/kpack/docs/install/"><span>Previous</span>Install</a><a class="next" href="/site/kpack/docs/app-toml/"><span>Next</span>app.toml</a></nav></article><nav class="contents" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#create-an-app">Create an app</a></li><li><a href="#run-on-an-emulator">Run on an emulator</a></li><li><a href="#rebuild-on-every-change">Rebuild on every change</a></li><li><a href="#list-emulators">List emulators</a></li><li><a href="#build-an-apk">Build an APK</a></li><li><a href="#read-logs">Read logs</a></li><li><a href="#export-the-android-project">Export the Android project</a></li><li><a href="#find-packages">Find packages</a></li><li><a href="#check-your-setup">Check your setup</a></li><li><a href="#options">Options</a></li><li><a href="#environment-variables">Environment variables</a></li></ul></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

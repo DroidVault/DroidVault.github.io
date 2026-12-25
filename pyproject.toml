@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kpack"
+version = "0.1.0"
+description = "Write Kotlin Compose code; let kpack handle the Android project."
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["android", "kotlin", "jetpack-compose", "cli", "apk", "emulator", "avd", "gradle", "build-tool"]
+license = "GPL-2.0-or-later"
+license-files = ["LICENSE", "NOTICE"]
+
+[project.scripts]
+kpack = "kpack.cli:main"
+
+[tool.setuptools]
+packages = ["kpack"]
+
+[tool.setuptools.package-data]
+kpack = ["catalog.toml", "wrapper/*", "wrapper/gradle/wrapper/*"]

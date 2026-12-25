@@ -1,0 +1,231 @@
+[toolchain]
+android_gradle_plugin = "9.5.3"
+kotlin = "2.4.21"
+compile_sdk = 37
+compile_sdk_minor = 1
+
+[plugins.ksp]
+id = "com.google.devtools.ksp"
+version = "2.3.16"
+
+[plugins.serialization]
+id = "org.jetbrains.kotlin.plugin.serialization"
+version = "2.4.21"
+
+[plugins.hilt]
+id = "com.google.dagger.hilt.android"
+version = "2.61"
+
+[base]
+platform = "androidx.compose:compose-bom:2026.12.00"
+implementation = [
+    "androidx.core:core-ktx:1.20.0",
+    "androidx.activity:activity-compose:1.13.1",
+    "androidx.lifecycle:lifecycle-runtime-compose:2.11.1",
+    "androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1",
+    "androidx.compose.ui:ui",
+    "androidx.compose.foundation:foundation",
+    "androidx.compose.animation:animation",
+    "androidx.compose.material3:material3",
+    "androidx.compose.ui:ui-tooling-preview",
+]
+debug = ["androidx.compose.ui:ui-tooling"]
+
+[packages.navigation]
+description = "Screen navigation with NavHost"
+docs = "https://developer.android.com/guide/navigation"
+version = "2.10.2"
+implementation = ["androidx.navigation:navigation-compose"]
+requires = ["serialization"]
+imports = ["androidx.navigation"]
+
+[packages.icons]
+description = "Extended Material icons"
+docs = "https://developer.android.com/develop/ui/compose/graphics/images/material"
+version = "1.7.8"
+implementation = ["androidx.compose.material:material-icons-extended"]
+imports = ["androidx.compose.material.icons"]
+
+[packages.constraintlayout]
+description = "ConstraintLayout for Compose"
+docs = "https://developer.android.com/develop/ui/compose/layouts/constraintlayout"
+version = "1.1.2"
+implementation = ["androidx.constraintlayout:constraintlayout-compose"]
+imports = ["androidx.constraintlayout"]
+
+[packages.coroutines]
+description = "Kotlin coroutines on Android"
+docs = "https://developer.android.com/kotlin/coroutines"
+version = "1.11.0"
+implementation = ["org.jetbrains.kotlinx:kotlinx-coroutines-android"]
+
+[packages.serialization]
+description = "Kotlin JSON serialization"
+docs = "https://kotlinlang.org/docs/serialization.html"
+version = "1.13.0"
+implementation = ["org.jetbrains.kotlinx:kotlinx-serialization-json"]
+plugins = ["serialization"]
+imports = ["kotlinx.serialization"]
+
+[packages.datetime]
+description = "Kotlin multiplatform date and time"
+docs = "https://github.com/Kotlin/kotlinx-datetime"
+version = "0.9.1"
+implementation = ["org.jetbrains.kotlinx:kotlinx-datetime"]
+imports = ["kotlinx.datetime"]
+
+[packages.coil]
+description = "Image loading with AsyncImage"
+docs = "https://coil-kt.github.io/coil/compose/"
+version = "3.7.0"
+implementation = ["io.coil-kt.coil3:coil-compose", "io.coil-kt.coil3:coil-network-okhttp"]
+permissions = ["internet"]
+imports = ["coil3"]
+
+[packages.lottie]
+description = "Lottie animations"
+docs = "https://lottie.airbnb.tech/"
+version = "6.7.1"
+implementation = ["com.airbnb.android:lottie-compose"]
+imports = ["com.airbnb.lottie"]
+
+[packages.okhttp]
+description = "OkHttp client with logging interceptor"
+docs = "https://github.com/square/okhttp"
+version = "5.5.1"
+implementation = ["com.squareup.okhttp3:okhttp", "com.squareup.okhttp3:logging-interceptor"]
+permissions = ["internet"]
+imports = ["okhttp3"]
+
+[packages.retrofit]
+description = "Retrofit with JSON serialization and OkHttp"
+docs = "https://github.com/square/retrofit"
+version = "3.0.0"
+implementation = ["com.squareup.retrofit2:retrofit", "com.squareup.retrofit2:converter-kotlinx-serialization"]
+requires = ["okhttp", "serialization"]
+imports = ["retrofit2"]
+
+[packages.ktor]
+description = "Ktor client with JSON serialization"
+docs = "https://ktor.io/docs/client-create-new-application.html"
+version = "3.6.3"
+implementation = [
+    "io.ktor:ktor-client-core",
+    "io.ktor:ktor-client-okhttp",
+    "io.ktor:ktor-client-content-negotiation",
+    "io.ktor:ktor-serialization-kotlinx-json",
+]
+requires = ["serialization"]
+permissions = ["internet"]
+imports = ["io.ktor"]
+
+[packages.gson]
+description = "Gson JSON parser"
+docs = "https://github.com/google/gson"
+version = "2.15.0"
+implementation = ["com.google.code.gson:gson"]
+imports = ["com.google.gson"]
+
+[packages.room]
+description = "Room database with compiler"
+docs = "https://developer.android.com/training/data-storage/room"
+version = "2.8.5"
+implementation = ["androidx.room:room-runtime", "androidx.room:room-ktx"]
+ksp = ["androidx.room:room-compiler"]
+plugins = ["ksp"]
+imports = ["androidx.room"]
+
+[packages.datastore]
+description = "Preferences DataStore"
+docs = "https://developer.android.com/topic/libraries/architecture/datastore"
+version = "1.3.0"
+implementation = ["androidx.datastore:datastore-preferences"]
+imports = ["androidx.datastore"]
+
+[packages.paging]
+description = "Paged lists"
+docs = "https://developer.android.com/topic/libraries/architecture/paging/v3-overview"
+version = "3.5.3"
+implementation = ["androidx.paging:paging-runtime", "androidx.paging:paging-compose"]
+imports = ["androidx.paging"]
+
+[packages.workmanager]
+description = "Background work"
+docs = "https://developer.android.com/develop/background-work/background-tasks/persistent"
+version = "2.12.0"
+implementation = ["androidx.work:work-runtime-ktx"]
+imports = ["androidx.work"]
+
+[packages.hilt]
+description = "Hilt dependency injection with hiltViewModel"
+docs = "https://developer.android.com/training/dependency-injection/hilt-android"
+version = "2.61"
+implementation = ["com.google.dagger:hilt-android", "androidx.hilt:hilt-lifecycle-viewmodel-compose:1.4.0"]
+ksp = ["com.google.dagger:hilt-compiler"]
+plugins = ["ksp", "hilt"]
+imports = ["dagger", "javax.inject", "androidx.hilt"]
+
+[packages.koin]
+description = "Koin dependency injection"
+docs = "https://insert-koin.io/"
+version = "4.2.2"
+implementation = ["io.insert-koin:koin-androidx-compose"]
+imports = ["org.koin"]
+
+[packages.media3]
+description = "ExoPlayer video and audio playback"
+docs = "https://developer.android.com/media/media3"
+version = "1.11.2"
+implementation = ["androidx.media3:media3-exoplayer", "androidx.media3:media3-ui", "androidx.media3:media3-ui-compose"]
+permissions = ["internet"]
+imports = ["androidx.media3"]
+
+[packages.camera]
+description = "CameraX with Compose viewfinder"
+docs = "https://developer.android.com/media/camera/camerax"
+version = "1.7.0"
+implementation = [
+    "androidx.camera:camera-core",
+    "androidx.camera:camera-camera2",
+    "androidx.camera:camera-lifecycle",
+    "androidx.camera:camera-compose",
+]
+permissions = ["camera"]
+imports = ["androidx.camera"]
+
+[packages.permissions]
+description = "Runtime permission requests in Compose"
+docs = "https://google.github.io/accompanist/permissions/"
+version = "0.37.3"
+implementation = ["com.google.accompanist:accompanist-permissions"]
+imports = ["com.google.accompanist.permissions"]
+
+[packages.location]
+description = "Google Play fused location"
+docs = "https://developer.android.com/develop/sensors-and-location/location"
+version = "21.4.0"
+implementation = ["com.google.android.gms:play-services-location"]
+permissions = ["access_coarse_location", "access_fine_location"]
+imports = ["com.google.android.gms.location"]
+
+[packages.maps]
+description = "Google Maps for Compose; needs an API key in [metadata]"
+docs = "https://developers.google.com/maps/documentation/android-sdk/maps-compose"
+version = "10.1.0"
+implementation = ["com.google.maps.android:maps-compose"]
+permissions = ["internet"]
+imports = ["com.google.maps.android", "com.google.android.gms.maps"]
+
+[packages.browser]
+description = "Chrome custom tabs"
+docs = "https://developer.android.com/develop/ui/views/layout/webapps/overview-of-android-custom-tabs"
+version = "1.10.0"
+implementation = ["androidx.browser:browser"]
+imports = ["androidx.browser"]
+
+[packages.timber]
+description = "Timber logging"
+docs = "https://github.com/JakeWharton/timber"
+version = "5.0.1"
+implementation = ["com.jakewharton.timber:timber"]
+imports = ["timber.log"]

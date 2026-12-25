@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="{{robots}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="{{social-type}}">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{social-image}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{social-text}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{styles}}">
+<script src="{{script}}" defer></script>
+{{structured-data}}
+</head>
+<body class="{{body-class}}">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="{{repository}}">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+{{content}}
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="{{repository}}">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

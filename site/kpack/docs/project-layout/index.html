@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kpack Project Layout: Kotlin, Resources and Icons</title>
+<meta name="description" content="Where Kotlin files, resources, assets and the launcher icon go in a kpack app, how the starting screen is found, and what kpack generates for you.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/kpack/docs/project-layout/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="kpack Project Layout: Kotlin, Resources and Icons">
+<meta property="og:description" content="Where Kotlin files, resources, assets and the launcher icon go in a kpack app, how the starting screen is found, and what kpack generates for you.">
+<meta property="og:url" content="https://droidvault.github.io/site/kpack/docs/project-layout/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/kpack-social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="kpack: Android apps from just your Kotlin code">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://droidvault.github.io/site/kpack/docs/project-layout/#page", "url": "https://droidvault.github.io/site/kpack/docs/project-layout/", "name": "kpack Project Layout: Kotlin, Resources and Icons", "description": "Where Kotlin files, resources, assets and the launcher icon go in a kpack app, how the starting screen is found, and what kpack generates for you.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}, "headline": "kpack Project Layout: Kotlin, Resources and Icons", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://droidvault.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12-24", "image": "https://droidvault.github.io/site/media/kpack-social-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "kpack", "item": "https://droidvault.github.io/site/kpack/"}, {"@type": "ListItem", "position": 3, "name": "Project layout", "item": "https://droidvault.github.io/site/kpack/docs/project-layout/"}]}]}</script>
+</head>
+<body class="page-docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="reading"><nav class="sidebar" aria-label="kpack docs"><details open><summary>kpack docs</summary><ul><li><a data-nav href="/site/kpack/docs/install/">Install</a></li><li><a data-nav href="/site/kpack/docs/commands/">Commands</a></li><li><a data-nav href="/site/kpack/docs/app-toml/">app.toml</a></li><li><a data-nav href="/site/kpack/docs/packages/">Packages</a></li><li><a data-nav aria-current="page" href="/site/kpack/docs/project-layout/">Project layout</a></li></ul></details></nav><article class="prose"><h1 id="project-layout">Project layout</h1>
+<p>An app is a folder with a config file and Kotlin code. Everything else is optional.</p>
+<figure class="code" data-language=""><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code>myapp/
+  app.toml
+  src/
+    App.kt
+  res/          optional Android resources
+  assets/       optional bundled files
+  icon.png      optional launcher icon</code></pre></figure>
+<h2 id="the-starting-screen">The starting screen</h2>
+<p>kpack looks for a composable named <code>App</code> and shows it when the app opens:</p>
+<figure class="code" data-language="kotlin"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">import</span> androidx.compose.material3.<span class="token-type">Text</span>
+<span class="token-keyword">import</span> androidx.compose.runtime.<span class="token-type">Composable</span>
+
+<span class="token-annotation">@Composable</span>
+<span class="token-keyword">fun</span> <span class="token-type">App</span>() {
+    <span class="token-type">Text</span>(<span class="token-string">&quot;Hello&quot;</span>)
+}</code></pre></figure>
+<p>It wraps <code>App</code> in an activity with a Material 3 theme that follows the phone's colors and dark mode. To control this yourself, write a class named <code>MainActivity</code> and kpack uses that instead.</p>
+<h2 id="kotlin-files">Kotlin files</h2>
+<p>Put files directly in <code>src</code>, or in any folders below it. A file without a <code>package</code> line joins your app's package, so your files see each other without imports. Files with a <code>package</code> line are left as they are.</p>
+<p>Your files are never changed. kpack works on copies.</p>
+<h2 id="resources">Resources</h2>
+<p><code>res</code> works as in any Android project. Add <code>res/drawable/logo.xml</code> and use it as <code>R.drawable.logo</code>. Files in <code>assets</code> are packed as they are.</p>
+<h2 id="launcher-icon">Launcher icon</h2>
+<p>Save a square <code>icon.png</code> of about 512 by 512 pixels. kpack fits it into an adaptive icon. For full control, provide your own <code>res/mipmap-anydpi/ic_launcher.xml</code>. Without either, the app gets a simple default icon.</p>
+<h2 id="hilt-apps">Hilt apps</h2>
+<p>If you list the <code>hilt</code> package, kpack also writes the application class Hilt needs, unless you have your own.</p>
+<h2 id="what-gets-generated">What gets generated</h2>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">File</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td><code>settings.gradle.kts</code></td><td>Project name and where libraries come from</td></tr><tr><td><code>build.gradle.kts</code></td><td>Versions of the build plugins</td></tr><tr><td><code>app/build.gradle.kts</code></td><td>SDK levels, signing and your libraries</td></tr><tr><td><code>AndroidManifest.xml</code></td><td>App name, icon, permissions and activities</td></tr><tr><td><code>MainActivity.kt</code></td><td>Shows your <code>App</code> composable</td></tr><tr><td>Gradle wrapper</td><td>Runs the right Gradle version</td></tr></tbody></table></div>
+<p>These live in <code>.kpack/android</code> inside your app. The folder is ignored by git and safe to delete. <a href="/site/tutorials/gradle-files/">Android Gradle files explained</a> describes each file.</p><nav class="neighbors" aria-label="More pages"><a class="previous" href="/site/kpack/docs/packages/"><span>Previous</span>Packages</a></nav></article><nav class="contents" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-starting-screen">The starting screen</a></li><li><a href="#kotlin-files">Kotlin files</a></li><li><a href="#resources">Resources</a></li><li><a href="#launcher-icon">Launcher icon</a></li><li><a href="#hilt-apps">Hilt apps</a></li><li><a href="#what-gets-generated">What gets generated</a></li></ul></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

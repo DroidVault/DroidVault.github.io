@@ -1,0 +1,4 @@
+name = "Kpack Notes"
+id = "com.example.notes"
+version = "1.0.0"
+packages = ["hilt", "icons", "navigation", "room"]

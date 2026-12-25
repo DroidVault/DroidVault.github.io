@@ -1,0 +1,51 @@
+[
+  {"title": "Start with Android and Kotlin", "art": "start", "tint": "green",
+   "summary": "How Android works, and the language you write it in.", "links": [
+    {"title": "Android developer guides", "url": "https://developer.android.com/get-started/overview", "about": "The official home for how Android apps work.", "pages": ["first-app"]},
+    {"title": "Android Basics with Compose", "url": "https://developer.android.com/courses/android-basics-compose/course", "about": "Google's free course for people new to programming.", "pages": ["first-app", "compose-basics"]},
+    {"title": "Kotlin tour", "url": "https://kotlinlang.org/docs/kotlin-tour-welcome.html", "about": "Learn Kotlin's syntax in short, runnable chapters.", "pages": ["first-app"]},
+    {"title": "Kotlin documentation", "url": "https://kotlinlang.org/docs/home.html", "about": "The full language reference."},
+    {"title": "Guide to app architecture", "url": "https://developer.android.com/topic/architecture", "about": "How to organize screens, state and data as an app grows.", "pages": ["room-database"]}
+  ]},
+  {"title": "Jetpack Compose", "art": "compose", "tint": "blue",
+   "summary": "Describe a screen in Kotlin and let Android draw it.", "links": [
+    {"title": "Jetpack Compose documentation", "url": "https://developer.android.com/develop/ui/compose/documentation", "about": "Layouts, components, theming and animation.", "pages": ["compose-basics"]},
+    {"title": "Thinking in Compose", "url": "https://developer.android.com/develop/ui/compose/mental-model", "about": "The ideas behind describing a UI instead of changing one.", "pages": ["compose-basics"]},
+    {"title": "State in Compose", "url": "https://developer.android.com/develop/ui/compose/state", "about": "remember, rememberSaveable and moving state up.", "pages": ["compose-basics"]},
+    {"title": "Navigation with Compose", "url": "https://developer.android.com/guide/navigation", "about": "Type-safe routes, arguments and the back stack.", "pages": ["navigation"]},
+    {"title": "Gestures in Compose", "url": "https://developer.android.com/develop/ui/compose/touch-input/pointer-input", "about": "Taps, drags, swipes and multi-touch.", "pages": ["touch-gestures"]},
+    {"title": "Material 3 for Compose", "url": "https://developer.android.com/develop/ui/compose/designsystems/material3", "about": "Color schemes, type and the component set.", "pages": ["compose-basics"]},
+    {"title": "Compose BOM and library mapping", "url": "https://developer.android.com/develop/ui/compose/bom", "about": "How one version number keeps the Compose libraries in step.", "pages": ["gradle-files"]}
+  ]},
+  {"title": "Data and networking", "art": "data", "tint": "amber",
+   "summary": "Keep things on the phone, and fetch the rest.", "links": [
+    {"title": "Save data with Room", "url": "https://developer.android.com/training/data-storage/room", "about": "Entities, DAOs, queries and migrations.", "pages": ["room-database"]},
+    {"title": "Dependency injection with Hilt", "url": "https://developer.android.com/training/dependency-injection/hilt-android", "about": "Modules, components and injected view models.", "pages": ["room-database"]},
+    {"title": "Retrofit", "url": "https://github.com/square/retrofit", "about": "Turn an HTTP API into a Kotlin interface.", "pages": ["rest-api-images"]},
+    {"title": "Coil", "url": "https://coil-kt.github.io/coil/compose/", "about": "Load and cache images in Compose.", "pages": ["rest-api-images"]},
+    {"title": "Kotlin coroutines on Android", "url": "https://developer.android.com/kotlin/coroutines", "about": "Do slow work without freezing the screen.", "pages": ["rest-api-images"]},
+    {"title": "Network security configuration", "url": "https://developer.android.com/privacy-and-security/security-config", "about": "Which certificates apps trust, and how to change that for debug builds.", "pages": ["rest-api-images"]}
+  ]},
+  {"title": "Device features", "art": "device", "tint": "coral",
+   "summary": "Touch, motion, vibration and the home screen.", "links": [
+    {"title": "Sensors overview", "url": "https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview", "about": "Motion, position and environment sensors.", "pages": ["sensors"]},
+    {"title": "App shortcuts", "url": "https://developer.android.com/develop/ui/compose/system/shortcuts", "about": "Actions on a long press of the launcher icon.", "pages": ["shortcuts-notifications"]},
+    {"title": "Notifications", "url": "https://developer.android.com/develop/ui/views/notifications", "about": "Channels, importance, actions and permission.", "pages": ["shortcuts-notifications"]},
+    {"title": "Haptic feedback principles", "url": "https://developer.android.com/develop/ui/views/haptics/haptics-principles", "about": "When a vibration helps and when it annoys.", "pages": ["touch-gestures"]},
+    {"title": "Permissions on Android", "url": "https://developer.android.com/guide/topics/permissions/overview", "about": "What needs asking, and how to ask well.", "pages": ["shortcuts-notifications"]}
+  ]},
+  {"title": "Build, test and publish", "art": "publish", "tint": "night",
+   "summary": "From the command line to Google Play.", "links": [
+    {"title": "Download Android Studio", "url": "https://developer.android.com/studio", "about": "Includes the SDK, a JDK and the emulator that kpack uses.", "pages": ["first-app"]},
+    {"title": "Command-line tools", "url": "https://developer.android.com/tools", "about": "sdkmanager, avdmanager, adb and the rest.", "pages": ["emulator-adb"]},
+    {"title": "Start the emulator from the command line", "url": "https://developer.android.com/studio/run/emulator-commandline", "about": "Every emulator option.", "pages": ["emulator-adb"]},
+    {"title": "Android Debug Bridge (adb)", "url": "https://developer.android.com/tools/adb", "about": "Install, inspect and control a device.", "pages": ["emulator-adb"]},
+    {"title": "Logcat command-line tool", "url": "https://developer.android.com/tools/logcat", "about": "Read and filter device logs.", "pages": ["emulator-adb"]},
+    {"title": "Android Gradle plugin release notes", "url": "https://developer.android.com/build/releases/gradle-plugin", "about": "Which plugin, Gradle and JDK versions work together.", "pages": ["gradle-files"]},
+    {"title": "Configure your build", "url": "https://developer.android.com/build", "about": "How Gradle builds an Android app.", "pages": ["gradle-files"]},
+    {"title": "Sign your app", "url": "https://developer.android.com/studio/publish/app-signing", "about": "Upload keys, app signing keys and Play App Signing.", "pages": ["release-apk"]},
+    {"title": "About Android App Bundles", "url": "https://developer.android.com/guide/app-bundle", "about": "The format Google Play asks for.", "pages": ["release-apk"]},
+    {"title": "Target API level requirements", "url": "https://developer.android.com/google/play/requirements/target-sdk", "about": "The lowest target_sdk Google Play accepts today.", "pages": ["release-apk"]},
+    {"title": "Core app quality guidelines", "url": "https://developer.android.com/docs/quality-guidelines/core-app-quality", "about": "A checklist to run through before release.", "pages": ["release-apk"]}
+  ]}
+]

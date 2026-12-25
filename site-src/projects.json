@@ -1,0 +1,14 @@
+[
+  {"kind": "tool", "name": "kpack", "path": "/site/kpack/", "image": "/site/media/showcase-watch.webp",
+   "image_text": "Kotlin code, a terminal running kpack watch, and the app on a phone",
+   "summary": "Turns a folder of Kotlin Compose code into a running Android app. No Gradle files, no manifest, no setup."},
+  {"kind": "app", "name": "Touch Lab", "path": "/site/apps/#touch-lab", "image": "/site/media/showcase-touch.webp",
+   "image_text": "Four Touch Lab screens with gestures, painting, sensors and phone features",
+   "summary": "14 small demos of what phones do best: gestures, haptics, sensors, camera, voice and fingerprint."},
+  {"kind": "app", "name": "Photo Gallery", "path": "/site/apps/#photo-gallery", "image": "/site/media/showcase-gallery.webp",
+   "image_text": "The Photo Gallery app beside its Retrofit code",
+   "summary": "A grid of photos from a web API, with loading, error and retry handled properly."},
+  {"kind": "app", "name": "Notes", "path": "/site/apps/#notes", "image": "/site/media/showcase-notes.webp",
+   "image_text": "The Notes app on two phones beside its database code",
+   "summary": "Two screens and a Room database. A good starting point for an app that saves things."}
+]

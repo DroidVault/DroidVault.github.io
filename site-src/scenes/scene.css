@@ -1,0 +1,15 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+/* Copyright (C) 2026 Abhishek Sengar */
+
+@font-face { font-family: Figtree; src: url(../static/fonts/figtree.woff2); font-weight: 300 900; }
+@font-face { font-family: "JetBrains Mono"; src: url(../static/fonts/jetbrains-mono.woff2); font-weight: 100 800; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; }
+body { position: relative; font-family: Figtree; background: #3ddc84; }
+.phone { position: absolute; width: 470px; border: 14px solid #111317; border-radius: 68px; background: #111317; box-shadow: 0 0 0 3px #5b5e66, 0 50px 90px rgb(17 19 23 / .38); overflow: hidden; }
+.phone img { display: block; width: 100%; border-radius: 54px; }
+.disc { position: absolute; border-radius: 50%; }
+.window { position: absolute; border-radius: 30px; background: #111317; color: #e8e9ed; box-shadow: 0 50px 90px rgb(17 19 23 / .38); overflow: hidden; }
+.window header { padding: 22px 34px; background: #262931; font: 500 24px "JetBrains Mono"; color: #e8e9ed; }
+.window pre { margin: 0; padding: 32px 34px; font: 450 27px/1.62 "JetBrains Mono"; }
+.k { color: #c5abff } .t { color: #8ec5ff } .s { color: #86e5ab } .q { color: #969aa5 } .g { color: #3ddc84 }

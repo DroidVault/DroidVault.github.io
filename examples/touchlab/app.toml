@@ -1,0 +1,6 @@
+name = "Touch Lab"
+id = "com.example.touchlab"
+version = "1.0.0"
+min_sdk = 33
+packages = ["icons"]
+permissions = ["post_notifications", "use_biometric"]

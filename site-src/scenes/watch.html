@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="scene.css">
+<body style="background:#3ddc84">
+<div class="disc" style="width:1300px;height:1300px;left:1370px;top:60px;background:#b4f5d0"></div>
+<div class="disc" style="width:560px;height:560px;left:-180px;top:-200px;background:#fff"></div>
+<div class="window" style="left:150px;top:110px;width:1300px"><header>counter/src/App.kt</header><pre><span class="k">var</span> tapCount <span class="k">by</span> rememberSaveable { mutableIntStateOf(<span style="color:#ff9f7d">0</span>) }
+
+<span class="t">Text</span>(<span class="s">"Tapped $tapCount times"</span>)
+<span class="t">Button</span>(onClick = { tapCount++ }) {
+    <span class="t">Text</span>(<span class="s">"Tap me"</span>)
+}</pre></div>
+<div class="window" style="left:330px;top:600px;width:1240px;background:#1d1f25"><header>kpack watch counter</header><pre><span class="q">Watching for changes. Press Ctrl+C to stop.</span>
+
+<span class="g">Changed:</span> src/App.kt
+Building counter...
+Built in 3.5s.
+<span class="g">counter is running on Small_Phone.</span></pre></div>
+<div class="phone" style="left:1740px;top:90px;width:500px;rotate:4deg"><img src="../static/media/screens/counter.webp"></div>
+</body>

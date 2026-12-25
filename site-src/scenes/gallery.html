@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="scene.css">
+<body style="background:#1b5fe0">
+<div class="disc" style="width:1500px;height:1500px;left:1180px;top:-120px;background:#4b8bff"></div>
+<div class="disc" style="width:1000px;height:1000px;left:1480px;top:180px;background:#a9d0ff"></div>
+<div class="window" style="left:130px;top:200px;width:1210px"><header>gallery/app.toml</header><pre><span class="t">name</span> = <span class="s">"Photo Gallery"</span>
+<span class="t">id</span> = <span class="s">"com.example.gallery"</span>
+<span class="t">packages</span> = [<span class="s">"retrofit"</span>, <span class="s">"coil"</span>]</pre></div>
+<div class="window" style="left:250px;top:560px;width:1210px"><header>gallery/src/PhotoService.kt</header><pre><span class="k">interface</span> <span class="t">PhotoService</span> {
+    <span style="color:#ffcf8b">@GET</span>(<span class="s">"v2/list"</span>)
+    <span class="k">suspend fun</span> listPhotos(
+        <span style="color:#ffcf8b">@Query</span>(<span class="s">"limit"</span>) limit: <span class="t">Int</span>
+    ): <span class="t">List</span>&lt;<span class="t">Photo</span>&gt;
+}</pre></div>
+<div class="phone" style="left:1670px;top:80px;width:540px;rotate:5deg"><img src="../static/media/screens/gallery.webp"></div>
+</body>

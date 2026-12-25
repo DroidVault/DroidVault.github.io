@@ -1,0 +1,30 @@
+DroidVault: kpack, the example apps and the website
+Copyright (C) 2026 Abhishek Sengar
+
+This program is free software; you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation; either version 2 of the License, or (at your option) any later
+version. See LICENSE.
+
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Additional permission for apps made with kpack
+
+As a special exception, the copyright holder gives you unlimited permission to
+copy, distribute and modify the files that kpack writes when it creates,
+generates or builds an app, including the parts of kpack's own templates that
+those files contain. You may license your app under any terms you choose. This
+exception does not cover kpack itself or the example apps in the examples
+folder.
+
+Included software
+
+kpack includes the Gradle Wrapper (kpack/wrapper), copyright the original
+authors, licensed under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+
+The website includes the Figtree and JetBrains Mono fonts, licensed under the
+SIL Open Font License 1.1. Their licenses are in site-src/static/fonts.
+
+Android is a trademark of Google LLC. DroidVault is an independent project and
+is not affiliated with or endorsed by Google.

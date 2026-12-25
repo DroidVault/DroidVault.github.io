@@ -1,0 +1,4 @@
+name = "Photo Gallery"
+id = "com.example.gallery"
+version = "1.0.0"
+packages = ["retrofit", "coil"]

@@ -1,0 +1,4 @@
+name = "counter"
+id = "com.example.counter"
+version = "1.0.0"
+packages = []

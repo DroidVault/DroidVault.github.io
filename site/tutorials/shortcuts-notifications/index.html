@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android App Shortcuts and Notifications in Kotlin</title>
+<meta name="description" content="Add long press launcher shortcuts and notifications that open a chosen screen, ask for notification permission, and handle the intent in Compose.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/tutorials/shortcuts-notifications/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="Android App Shortcuts and Notifications in Kotlin">
+<meta property="og:description" content="Add long press launcher shortcuts and notifications that open a chosen screen, ask for notification permission, and handle the intent in Compose.">
+<meta property="og:url" content="https://droidvault.github.io/site/tutorials/shortcuts-notifications/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DroidVault: open tools and apps for Android, including kpack, which turns Kotlin code into a running app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://droidvault.github.io/site/tutorials/shortcuts-notifications/#page", "url": "https://droidvault.github.io/site/tutorials/shortcuts-notifications/", "name": "Android App Shortcuts and Notifications in Kotlin", "description": "Add long press launcher shortcuts and notifications that open a chosen screen, ask for notification permission, and handle the intent in Compose.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}, "headline": "Android App Shortcuts and Notifications in Kotlin", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://droidvault.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12-24", "image": "https://droidvault.github.io/site/media/social-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://droidvault.github.io/site/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "App shortcuts and notifications", "item": "https://droidvault.github.io/site/tutorials/shortcuts-notifications/"}]}]}</script>
+</head>
+<body class="page-tutorial">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="reading"><nav class="sidebar" aria-label="Tutorials"><details open><summary>Tutorials</summary><ul><li><a data-nav href="/site/tutorials/first-app/">Your first Android app</a></li><li><a data-nav href="/site/tutorials/compose-basics/">Jetpack Compose basics</a></li><li><a data-nav href="/site/tutorials/navigation/">Move between screens</a></li><li><a data-nav href="/site/tutorials/room-database/">Save data with Room</a></li><li><a data-nav href="/site/tutorials/rest-api-images/">Load a REST API and images</a></li><li><a data-nav href="/site/tutorials/touch-gestures/">Touch gestures and haptics</a></li><li><a data-nav href="/site/tutorials/sensors/">Tilt, shake and other sensors</a></li><li><a data-nav aria-current="page" href="/site/tutorials/shortcuts-notifications/">App shortcuts and notifications</a></li><li><a data-nav href="/site/tutorials/emulator-adb/">Emulator and adb commands</a></li><li><a data-nav href="/site/tutorials/gradle-files/">Android Gradle files explained</a></li><li><a data-nav href="/site/tutorials/release-apk/">Sign and release your app</a></li></ul></details></nav><article class="prose"><h1 id="app-shortcuts-and-notifications">App shortcuts and notifications</h1>
+<p>Good apps are useful before you open them. Shortcuts appear when someone holds your launcher icon, and notifications bring them back at the right time. Both can open a specific screen.</p>
+<h2 id="one-way-to-open-a-screen">One way to open a screen</h2>
+<p>Both features send an <strong>intent</strong>, which is a message that starts your app. Put the name of the screen inside, and read it when the app opens:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/touchlab/src/Shortcuts.kt">touchlab/src/Shortcuts.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">fun</span> <span class="token-type">Intent</span>?.requestedPage(): <span class="token-type">Page</span> =
+    <span class="token-type">Page</span>.entries.find { it.name == <span class="token-keyword">this</span>?.getStringExtra(REQUESTED_PAGE) } ?: <span class="token-type">Page</span>.<span class="token-type">Touch</span>
+
+<span class="token-keyword">fun</span> openPageIntent(context: <span class="token-type">Context</span>, page: <span class="token-type">Page</span>): <span class="token-type">Intent</span> =
+    checkNotNull(context.packageManager.getLaunchIntentForPackage(context.packageName))
+        .addFlags(<span class="token-type">Intent</span>.FLAG_ACTIVITY_CLEAR_TASK)
+        .putExtra(REQUESTED_PAGE, page.name)</code></pre></figure>
+<p><code>FLAG_ACTIVITY_CLEAR_TASK</code> starts the app fresh, so it always shows the requested screen.</p>
+<h2 id="launcher-shortcuts">Launcher shortcuts</h2>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/touchlab/src/Shortcuts.kt">touchlab/src/Shortcuts.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">fun</span> publishLauncherShortcuts(context: <span class="token-type">Context</span>) {
+    <span class="token-keyword">val</span> shortcuts = <span class="token-type">Page</span>.entries.map { page -&gt;
+        <span class="token-type">ShortcutInfoCompat</span>.<span class="token-type">Builder</span>(context, page.name)
+            .setShortLabel(page.title)
+            .setIcon(<span class="token-type">IconCompat</span>.createWithResource(context, R.mipmap.ic_launcher))
+            .setIntent(openPageIntent(context, page))
+            .build()
+    }
+    <span class="token-type">ShortcutManagerCompat</span>.setDynamicShortcuts(context, shortcuts)
+}</code></pre></figure>
+<p>Call this once when the app starts. Then hold the icon on the home screen to see the list. Launchers usually show about four, so choose the actions people repeat.</p>
+<h2 id="read-the-request-in-compose">Read the request in Compose</h2>
+<p>The current activity holds the intent that started it:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/touchlab/src/App.kt">touchlab/src/App.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Composable</span>
+<span class="token-keyword">fun</span> <span class="token-type">App</span>() {
+    <span class="token-keyword">val</span> context = <span class="token-type">LocalContext</span>.current
+    <span class="token-keyword">val</span> requestedPage = <span class="token-type">LocalActivity</span>.current?.intent.requestedPage()
+    <span class="token-keyword">val</span> pager = rememberPagerState(initialPage = requestedPage.ordinal) { <span class="token-type">Page</span>.entries.size }
+    <span class="token-keyword">val</span> scope = rememberCoroutineScope()
+
+    <span class="token-type">LaunchedEffect</span>(<span class="token-type">Unit</span>) { publishLauncherShortcuts(context) }
+
+    <span class="token-type">Scaffold</span>(
+        bottomBar = {
+            <span class="token-type">NavigationBar</span> {
+                <span class="token-type">Page</span>.entries.forEach { page -&gt;
+                    <span class="token-type">NavigationBarItem</span>(
+                        selected = pager.currentPage == page.ordinal,
+                        onClick = { scope.launch { pager.animateScrollToPage(page.ordinal) } },
+                        icon = { <span class="token-type">Icon</span>(page.icon, contentDescription = <span class="token-keyword">null</span>) },
+                        label = { <span class="token-type">Text</span>(page.title) },
+                    )
+                }
+            }
+        },
+    ) { padding -&gt;
+        <span class="token-type">HorizontalPager</span>(pager, <span class="token-type">Modifier</span>.padding(padding)) { index -&gt; <span class="token-type">Page</span>.entries[index].content() }
+    }
+}</code></pre></figure>
+<h2 id="ask-before-you-notify">Ask before you notify</h2>
+<p>Since Android 13, an app must ask before it can show notifications. List the permission in <code>app.toml</code>:</p>
+<figure class="code" data-language="toml"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/touchlab/app.toml">touchlab/app.toml</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-type">name</span> = <span class="token-string">&quot;Touch Lab&quot;</span>
+<span class="token-type">id</span> = <span class="token-string">&quot;com.example.touchlab&quot;</span>
+<span class="token-type">version</span> = <span class="token-string">&quot;1.0.0&quot;</span>
+<span class="token-type">min_sdk</span> = <span class="token-number">33</span>
+<span class="token-type">packages</span> = [<span class="token-string">&quot;icons&quot;</span>]
+<span class="token-type">permissions</span> = [<span class="token-string">&quot;post_notifications&quot;</span>, <span class="token-string">&quot;use_biometric&quot;</span>]</code></pre></figure>
+<p>Then ask when the person does something that makes the reason clear, such as tapping a reminder button:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/touchlab/src/PhonePage.kt">touchlab/src/PhonePage.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Composable</span>
+<span class="token-keyword">private</span> <span class="token-keyword">fun</span> <span class="token-type">NotificationDemo</span>() {
+    <span class="token-keyword">val</span> context = <span class="token-type">LocalContext</span>.current
+    <span class="token-keyword">val</span> permission = rememberLauncherForActivityResult(<span class="token-type">RequestPermission</span>()) { isGranted -&gt;
+        <span class="token-keyword">if</span> (isGranted) showNotification(context) <span class="token-keyword">else</span> context.explain(<span class="token-string">&quot;Notifications are turned off&quot;</span>)
+    }
+
+    <span class="token-type">DemoCard</span>(<span class="token-string">&quot;Reaches you anywhere&quot;</span>, <span class="token-string">&quot;Tap the notification to jump to the Motion page&quot;</span>) {
+        <span class="token-type">Button</span>(onClick = { permission.launch(POST_NOTIFICATIONS) }) { <span class="token-type">Text</span>(<span class="token-string">&quot;Notify me&quot;</span>) }
+    }
+}</code></pre></figure>
+<p>If permission was already given, the result comes back right away without a dialog.</p>
+<h2 id="show-the-notification">Show the notification</h2>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/touchlab/src/PhonePage.kt">touchlab/src/PhonePage.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">private</span> <span class="token-keyword">fun</span> showNotification(context: <span class="token-type">Context</span>) {
+    <span class="token-keyword">val</span> notifications = context.getSystemService(<span class="token-type">NotificationManager</span>::<span class="token-keyword">class</span>.java)
+    <span class="token-keyword">val</span> channel = <span class="token-type">NotificationChannel</span>(CHANNEL_ID, <span class="token-string">&quot;Reminders&quot;</span>, <span class="token-type">NotificationManager</span>.IMPORTANCE_HIGH)
+    <span class="token-keyword">val</span> openMotionPage = <span class="token-type">PendingIntent</span>.getActivity(
+        context,
+        NOTIFICATION_ID,
+        openPageIntent(context, <span class="token-type">Page</span>.<span class="token-type">Motion</span>),
+        <span class="token-type">PendingIntent</span>.FLAG_IMMUTABLE,
+    )
+    notifications.createNotificationChannel(channel)
+    notifications.notify(
+        NOTIFICATION_ID,
+        <span class="token-type">Notification</span>.<span class="token-type">Builder</span>(context, CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.ic_popup_reminder)
+            .setContentTitle(<span class="token-string">&quot;Time to move&quot;</span>)
+            .setContentText(<span class="token-string">&quot;Tap to try the motion demos&quot;</span>)
+            .setContentIntent(openMotionPage)
+            .setAutoCancel(<span class="token-keyword">true</span>)
+            .build(),
+    )
+}</code></pre></figure>
+<p>Every notification belongs to a <strong>channel</strong>, which people can silence separately in the system settings. Create one channel for each kind of message.</p>
+<aside class="note"><p>Touch Lab sets <code>min_sdk = 33</code>, which keeps this code short. If you support older versions, the notification permission doesn't exist below Android 13, so check the version before asking.</p></aside><section class="official"><h2 id="official-documentation">Official documentation</h2><ul class="link-list"><li><a href="https://developer.android.com/develop/ui/compose/system/shortcuts">App shortcuts</a> <span>Actions on a long press of the launcher icon.</span></li><li><a href="https://developer.android.com/develop/ui/views/notifications">Notifications</a> <span>Channels, importance, actions and permission.</span></li><li><a href="https://developer.android.com/guide/topics/permissions/overview">Permissions on Android</a> <span>What needs asking, and how to ask well.</span></li></ul></section><nav class="neighbors" aria-label="More pages"><a class="previous" href="/site/tutorials/sensors/"><span>Previous</span>Tilt, shake and other sensors</a><a class="next" href="/site/tutorials/emulator-adb/"><span>Next</span>Emulator and adb commands</a></nav></article><nav class="contents" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#one-way-to-open-a-screen">One way to open a screen</a></li><li><a href="#launcher-shortcuts">Launcher shortcuts</a></li><li><a href="#read-the-request-in-compose">Read the request in Compose</a></li><li><a href="#ask-before-you-notify">Ask before you notify</a></li><li><a href="#show-the-notification">Show the notification</a></li></ul></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

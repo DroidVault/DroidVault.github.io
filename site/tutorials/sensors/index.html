@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android Sensors in Compose: Tilt, Shake and Compass</title>
+<meta name="description" content="Read the accelerometer, rotation vector and proximity sensor in Jetpack Compose with one lifecycle-aware helper, and test sensors on the emulator.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/tutorials/sensors/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="Android Sensors in Compose: Tilt, Shake and Compass">
+<meta property="og:description" content="Read the accelerometer, rotation vector and proximity sensor in Jetpack Compose with one lifecycle-aware helper, and test sensors on the emulator.">
+<meta property="og:url" content="https://droidvault.github.io/site/tutorials/sensors/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DroidVault: open tools and apps for Android, including kpack, which turns Kotlin code into a running app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://droidvault.github.io/site/tutorials/sensors/#page", "url": "https://droidvault.github.io/site/tutorials/sensors/", "name": "Android Sensors in Compose: Tilt, Shake and Compass", "description": "Read the accelerometer, rotation vector and proximity sensor in Jetpack Compose with one lifecycle-aware helper, and test sensors on the emulator.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}, "headline": "Android Sensors in Compose: Tilt, Shake and Compass", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://droidvault.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12-24", "image": "https://droidvault.github.io/site/media/social-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://droidvault.github.io/site/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Tilt, shake and other sensors", "item": "https://droidvault.github.io/site/tutorials/sensors/"}]}]}</script>
+</head>
+<body class="page-tutorial">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="reading"><nav class="sidebar" aria-label="Tutorials"><details open><summary>Tutorials</summary><ul><li><a data-nav href="/site/tutorials/first-app/">Your first Android app</a></li><li><a data-nav href="/site/tutorials/compose-basics/">Jetpack Compose basics</a></li><li><a data-nav href="/site/tutorials/navigation/">Move between screens</a></li><li><a data-nav href="/site/tutorials/room-database/">Save data with Room</a></li><li><a data-nav href="/site/tutorials/rest-api-images/">Load a REST API and images</a></li><li><a data-nav href="/site/tutorials/touch-gestures/">Touch gestures and haptics</a></li><li><a data-nav aria-current="page" href="/site/tutorials/sensors/">Tilt, shake and other sensors</a></li><li><a data-nav href="/site/tutorials/shortcuts-notifications/">App shortcuts and notifications</a></li><li><a data-nav href="/site/tutorials/emulator-adb/">Emulator and adb commands</a></li><li><a data-nav href="/site/tutorials/gradle-files/">Android Gradle files explained</a></li><li><a data-nav href="/site/tutorials/release-apk/">Sign and release your app</a></li></ul></details></nav><article class="prose"><h1 id="tilt-shake-and-other-sensors-in-compose">Tilt, shake and other sensors in Compose</h1>
+<p>A phone knows how it is held, where it points and whether something is close to it. Reading a sensor takes one small helper.</p>
+<h2 id="a-helper-that-cleans-up-after-itself">A helper that cleans up after itself</h2>
+<p>Sensors use battery, so listen only while the screen is visible. <code>LifecycleResumeEffect</code> starts and stops at the right moments:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/touchlab/src/MotionPage.kt">touchlab/src/MotionPage.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Composable</span>
+<span class="token-keyword">private</span> <span class="token-keyword">fun</span> <span class="token-type">SensorEffect</span>(sensorType: <span class="token-type">Int</span>, onReading: (<span class="token-type">SensorEvent</span>) -&gt; <span class="token-type">Unit</span>) {
+    <span class="token-keyword">val</span> sensorManager = <span class="token-type">LocalContext</span>.current.getSystemService(<span class="token-type">SensorManager</span>::<span class="token-keyword">class</span>.java)
+    <span class="token-keyword">val</span> currentOnReading <span class="token-keyword">by</span> rememberUpdatedState(onReading)
+
+    <span class="token-type">LifecycleResumeEffect</span>(sensorType) {
+        <span class="token-keyword">val</span> listener = <span class="token-keyword">object</span> : <span class="token-type">SensorEventListener</span> {
+            <span class="token-keyword">override</span> <span class="token-keyword">fun</span> onSensorChanged(event: <span class="token-type">SensorEvent</span>) = currentOnReading(event)
+            <span class="token-keyword">override</span> <span class="token-keyword">fun</span> onAccuracyChanged(sensor: <span class="token-type">Sensor</span>, accuracy: <span class="token-type">Int</span>) = <span class="token-type">Unit</span>
+        }
+        sensorManager.getDefaultSensor(sensorType)?.let { sensor -&gt;
+            sensorManager.registerListener(listener, sensor, <span class="token-type">SensorManager</span>.SENSOR_DELAY_UI)
+        }
+        onPauseOrDispose { sensorManager.unregisterListener(listener) }
+    }
+}</code></pre></figure>
+<p>These sensors need no permission. If a phone lacks one, nothing happens and nothing crashes.</p>
+<h2 id="tilt">Tilt</h2>
+<p>The accelerometer also measures gravity, so it shows which way the phone leans:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/touchlab/src/MotionPage.kt">touchlab/src/MotionPage.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Composable</span>
+<span class="token-keyword">private</span> <span class="token-keyword">fun</span> <span class="token-type">TiltDemo</span>() {
+    <span class="token-keyword">var</span> horizontalTilt <span class="token-keyword">by</span> remember { mutableFloatStateOf(<span class="token-number">0f</span>) }
+    <span class="token-keyword">var</span> verticalTilt <span class="token-keyword">by</span> remember { mutableFloatStateOf(<span class="token-number">0f</span>) }
+    <span class="token-type">SensorEffect</span>(<span class="token-type">Sensor</span>.TYPE_ACCELEROMETER) { event -&gt;
+        horizontalTilt = -event.values[<span class="token-number">0</span>]
+        verticalTilt = event.values[<span class="token-number">1</span>]
+    }
+    <span class="token-keyword">val</span> x <span class="token-keyword">by</span> animateFloatAsState((horizontalTilt * TILT_DISTANCE_PER_UNIT).coerceIn(TILT_LIMIT_X))
+    <span class="token-keyword">val</span> y <span class="token-keyword">by</span> animateFloatAsState((verticalTilt * TILT_DISTANCE_PER_UNIT).coerceIn(TILT_LIMIT_Y))
+
+    <span class="token-type">DemoCard</span>(<span class="token-string">&quot;The phone is the controller&quot;</span>, <span class="token-string">&quot;Tilt to roll the ball&quot;</span>) {
+        <span class="token-type">PlayArea</span>(<span class="token-type">Modifier</span>.height(TILT_AREA_HEIGHT)) {
+            <span class="token-type">Text</span>(<span class="token-string">&quot;⚽&quot;</span>, <span class="token-type">Modifier</span>.offset(x.dp, y.dp), style = <span class="token-type">MaterialTheme</span>.typography.displaySmall)
+        }
+    }
+}</code></pre></figure>
+<p><code>animateFloatAsState</code> smooths out the small jumps between readings.</p>
+<h2 id="shake">Shake</h2>
+<p>At rest the total force is about 9.8, which is gravity. A shake is far from that:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/touchlab/src/MotionPage.kt">touchlab/src/MotionPage.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Composable</span>
+<span class="token-keyword">private</span> <span class="token-keyword">fun</span> <span class="token-type">ShakeDemo</span>() {
+    <span class="token-keyword">val</span> haptics = <span class="token-type">LocalHapticFeedback</span>.current
+    <span class="token-keyword">var</span> face <span class="token-keyword">by</span> remember { mutableIntStateOf(<span class="token-number">0</span>) }
+    <span class="token-keyword">var</span> rollCount <span class="token-keyword">by</span> remember { mutableIntStateOf(<span class="token-number">0</span>) }
+    <span class="token-keyword">var</span> lastShakeAt <span class="token-keyword">by</span> remember { mutableLongStateOf(<span class="token-number">0L</span>) }
+    <span class="token-type">SensorEffect</span>(<span class="token-type">Sensor</span>.TYPE_ACCELEROMETER) { event -&gt;
+        <span class="token-keyword">val</span> (x, y, z) = event.values
+        <span class="token-keyword">val</span> force = abs(sqrt(x * x + y * y + z * z) - <span class="token-type">SensorManager</span>.GRAVITY_EARTH)
+        <span class="token-keyword">if</span> (force &gt; SHAKE_THRESHOLD &amp;&amp; event.timestamp - lastShakeAt &gt; SHAKE_PAUSE_NANOSECONDS) {
+            lastShakeAt = event.timestamp
+            face = DICE_FACES.indices.random()
+            rollCount++
+            haptics.performHapticFeedback(<span class="token-type">HapticFeedbackType</span>.<span class="token-type">Confirm</span>)
+        }
+    }
+
+    <span class="token-type">DemoCard</span>(<span class="token-string">&quot;Shake it&quot;</span>, <span class="token-string">&quot;Shake the phone to roll the dice&quot;</span>) {
+        <span class="token-type">Text</span>(DICE_FACES[face], style = <span class="token-type">MaterialTheme</span>.typography.displayLarge)
+        <span class="token-type">Text</span>(<span class="token-string">&quot;Rolls: $rollCount&quot;</span>)
+    }
+}</code></pre></figure>
+<p>The pause between shakes stops one movement from counting several times.</p>
+<h2 id="compass">Compass</h2>
+<p>The rotation vector combines several sensors into one steady reading:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/touchlab/src/MotionPage.kt">touchlab/src/MotionPage.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Composable</span>
+<span class="token-keyword">private</span> <span class="token-keyword">fun</span> <span class="token-type">CompassDemo</span>() {
+    <span class="token-keyword">var</span> heading <span class="token-keyword">by</span> remember { mutableFloatStateOf(<span class="token-number">0f</span>) }
+    <span class="token-type">SensorEffect</span>(<span class="token-type">Sensor</span>.TYPE_ROTATION_VECTOR) { event -&gt;
+        <span class="token-keyword">val</span> rotationMatrix = <span class="token-type">FloatArray</span>(ROTATION_MATRIX_SIZE)
+        <span class="token-type">SensorManager</span>.getRotationMatrixFromVector(rotationMatrix, event.values)
+        <span class="token-keyword">val</span> orientation = <span class="token-type">SensorManager</span>.getOrientation(rotationMatrix, <span class="token-type">FloatArray</span>(ORIENTATION_SIZE))
+        heading = <span class="token-type">Math</span>.toDegrees(orientation[<span class="token-number">0</span>].toDouble()).toFloat()
+    }
+
+    <span class="token-type">DemoCard</span>(<span class="token-string">&quot;Knows where you face&quot;</span>, <span class="token-string">&quot;Turn around; the arrow keeps pointing north&quot;</span>) {
+        <span class="token-type">Text</span>(<span class="token-string">&quot;⬆&quot;</span>, <span class="token-type">Modifier</span>.rotate(-heading), style = <span class="token-type">MaterialTheme</span>.typography.displayMedium)
+    }
+}</code></pre></figure>
+<h2 id="something-is-close">Something is close</h2>
+<p>The proximity sensor sits near the top of the screen. Many phones only report near or far:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/touchlab/src/MotionPage.kt">touchlab/src/MotionPage.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Composable</span>
+<span class="token-keyword">private</span> <span class="token-keyword">fun</span> <span class="token-type">ProximityDemo</span>() {
+    <span class="token-keyword">var</span> isCovered <span class="token-keyword">by</span> remember { mutableStateOf(<span class="token-keyword">false</span>) }
+    <span class="token-type">SensorEffect</span>(<span class="token-type">Sensor</span>.TYPE_PROXIMITY) { event -&gt; isCovered = event.values[<span class="token-number">0</span>] &lt; event.sensor.maximumRange }
+
+    <span class="token-type">DemoCard</span>(<span class="token-string">&quot;Touch without touching&quot;</span>, <span class="token-string">&quot;Cover the top of the screen with your hand&quot;</span>) {
+        <span class="token-type">Text</span>(<span class="token-keyword">if</span> (isCovered) <span class="token-string">&quot;🙈 Peekaboo&quot;</span> <span class="token-keyword">else</span> <span class="token-string">&quot;🐵 I see you&quot;</span>, style = <span class="token-type">MaterialTheme</span>.typography.headlineMedium)
+    }
+}</code></pre></figure>
+<h2 id="test-sensors-on-the-emulator">Test sensors on the emulator</h2>
+<p>You can send readings from the terminal:</p>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">adb</span> emu sensor set acceleration 4:7:4
+<span class="token-keyword">adb</span> emu sensor set proximity 0
+<span class="token-keyword">adb</span> emu sensor status</code></pre></figure>
+<p>You can also open <strong>Extended controls &gt; Virtual sensors</strong> in the emulator window and turn the phone with the mouse.</p>
+<h2 id="good-manners">Good manners</h2>
+<ul><li>Always give a button for the same action. Some phones have no such sensor, and some people can't shake a phone.</li><li>Use <code>SENSOR_DELAY_UI</code> or slower. Faster rates cost battery and are rarely visible.</li></ul><section class="official"><h2 id="official-documentation">Official documentation</h2><ul class="link-list"><li><a href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview">Sensors overview</a> <span>Motion, position and environment sensors.</span></li></ul></section><nav class="neighbors" aria-label="More pages"><a class="previous" href="/site/tutorials/touch-gestures/"><span>Previous</span>Touch gestures and haptics</a><a class="next" href="/site/tutorials/shortcuts-notifications/"><span>Next</span>App shortcuts and notifications</a></nav></article><nav class="contents" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#a-helper-that-cleans-up-after-itself">A helper that cleans up after itself</a></li><li><a href="#tilt">Tilt</a></li><li><a href="#shake">Shake</a></li><li><a href="#compass">Compass</a></li><li><a href="#something-is-close">Something is close</a></li><li><a href="#test-sensors-on-the-emulator">Test sensors on the emulator</a></li><li><a href="#good-manners">Good manners</a></li></ul></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

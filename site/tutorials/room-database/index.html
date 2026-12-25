@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room Database with Jetpack Compose and Hilt</title>
+<meta name="description" content="Store data on the phone with Room. Define an entity, DAO and database, provide them with Hilt, and show live results in a Jetpack Compose list.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/tutorials/room-database/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="Room Database with Jetpack Compose and Hilt">
+<meta property="og:description" content="Store data on the phone with Room. Define an entity, DAO and database, provide them with Hilt, and show live results in a Jetpack Compose list.">
+<meta property="og:url" content="https://droidvault.github.io/site/tutorials/room-database/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DroidVault: open tools and apps for Android, including kpack, which turns Kotlin code into a running app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://droidvault.github.io/site/tutorials/room-database/#page", "url": "https://droidvault.github.io/site/tutorials/room-database/", "name": "Room Database with Jetpack Compose and Hilt", "description": "Store data on the phone with Room. Define an entity, DAO and database, provide them with Hilt, and show live results in a Jetpack Compose list.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}, "headline": "Room Database with Jetpack Compose and Hilt", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://droidvault.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12-24", "image": "https://droidvault.github.io/site/media/social-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://droidvault.github.io/site/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Save data with Room", "item": "https://droidvault.github.io/site/tutorials/room-database/"}]}]}</script>
+</head>
+<body class="page-tutorial">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="reading"><nav class="sidebar" aria-label="Tutorials"><details open><summary>Tutorials</summary><ul><li><a data-nav href="/site/tutorials/first-app/">Your first Android app</a></li><li><a data-nav href="/site/tutorials/compose-basics/">Jetpack Compose basics</a></li><li><a data-nav href="/site/tutorials/navigation/">Move between screens</a></li><li><a data-nav aria-current="page" href="/site/tutorials/room-database/">Save data with Room</a></li><li><a data-nav href="/site/tutorials/rest-api-images/">Load a REST API and images</a></li><li><a data-nav href="/site/tutorials/touch-gestures/">Touch gestures and haptics</a></li><li><a data-nav href="/site/tutorials/sensors/">Tilt, shake and other sensors</a></li><li><a data-nav href="/site/tutorials/shortcuts-notifications/">App shortcuts and notifications</a></li><li><a data-nav href="/site/tutorials/emulator-adb/">Emulator and adb commands</a></li><li><a data-nav href="/site/tutorials/gradle-files/">Android Gradle files explained</a></li><li><a data-nav href="/site/tutorials/release-apk/">Sign and release your app</a></li></ul></details></nav><article class="prose"><h1 id="save-data-on-the-phone-with-room">Save data on the phone with Room</h1>
+<p>Room stores data in a SQLite database and lets you use it with Kotlin types. SQL mistakes show up when you build, not when someone uses the app.</p>
+<h2 id="add-the-packages">Add the packages</h2>
+<figure class="code" data-language="toml"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/notes/app.toml">notes/app.toml</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-type">name</span> = <span class="token-string">&quot;Kpack Notes&quot;</span>
+<span class="token-type">id</span> = <span class="token-string">&quot;com.example.notes&quot;</span>
+<span class="token-type">version</span> = <span class="token-string">&quot;1.0.0&quot;</span>
+<span class="token-type">packages</span> = [<span class="token-string">&quot;hilt&quot;</span>, <span class="token-string">&quot;icons&quot;</span>, <span class="token-string">&quot;navigation&quot;</span>, <span class="token-string">&quot;room&quot;</span>]</code></pre></figure>
+<p>Normally Room and Hilt need a code generator and extra Gradle plugins. kpack adds them for you.</p>
+<h2 id="describe-the-data">Describe the data</h2>
+<p>An <strong>entity</strong> is a table. A <strong>DAO</strong> holds the queries. The <strong>database</strong> ties them together:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/notes/src/data/NoteDatabase.kt">notes/src/data/NoteDatabase.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Entity</span>
+<span class="token-keyword">data</span> <span class="token-keyword">class</span> <span class="token-type">Note</span>(<span class="token-annotation">@PrimaryKey</span>(autoGenerate = <span class="token-keyword">true</span>) <span class="token-keyword">val</span> id: <span class="token-type">Long</span> = <span class="token-number">0</span>, <span class="token-keyword">val</span> text: <span class="token-type">String</span>)
+
+<span class="token-annotation">@Dao</span>
+<span class="token-keyword">interface</span> <span class="token-type">NoteDao</span> {
+    <span class="token-annotation">@Query</span>(<span class="token-string">&quot;SELECT * FROM Note ORDER BY id DESC&quot;</span>)
+    <span class="token-keyword">fun</span> observeAll(): <span class="token-type">Flow</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">Note</span>&gt;&gt;
+
+    <span class="token-annotation">@Insert</span>
+    <span class="token-keyword">suspend</span> <span class="token-keyword">fun</span> insert(note: <span class="token-type">Note</span>)
+}
+
+<span class="token-annotation">@Database</span>(entities = [<span class="token-type">Note</span>::<span class="token-keyword">class</span>], version = <span class="token-number">1</span>, exportSchema = <span class="token-keyword">false</span>)
+abstract <span class="token-keyword">class</span> <span class="token-type">NoteDatabase</span> : <span class="token-type">RoomDatabase</span>() {
+    abstract <span class="token-keyword">fun</span> notes(): <span class="token-type">NoteDao</span>
+}</code></pre></figure>
+<p><code>observeAll</code> returns a <code>Flow</code>. Whenever the table changes, it sends out the new list. <code>insert</code> is a <code>suspend</code> function, so it runs without blocking the screen.</p>
+<h2 id="create-it-once">Create it once</h2>
+<p>An app should have a single database object. Hilt creates it and hands it to whoever needs it:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/notes/src/data/NoteDatabase.kt">notes/src/data/NoteDatabase.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Module</span>
+<span class="token-annotation">@InstallIn</span>(<span class="token-type">SingletonComponent</span>::<span class="token-keyword">class</span>)
+<span class="token-keyword">object</span> <span class="token-type">DatabaseModule</span> {
+    <span class="token-annotation">@Provides</span>
+    <span class="token-annotation">@Singleton</span>
+    <span class="token-keyword">fun</span> provideDatabase(<span class="token-annotation">@ApplicationContext</span> context: <span class="token-type">Context</span>): <span class="token-type">NoteDatabase</span> =
+        <span class="token-type">Room</span>.databaseBuilder(context, <span class="token-type">NoteDatabase</span>::<span class="token-keyword">class</span>.java, <span class="token-string">&quot;notes.db&quot;</span>).build()
+
+    <span class="token-annotation">@Provides</span>
+    <span class="token-keyword">fun</span> provideNotes(database: <span class="token-type">NoteDatabase</span>): <span class="token-type">NoteDao</span> = database.notes()
+}</code></pre></figure>
+<h2 id="connect-it-to-the-screen">Connect it to the screen</h2>
+<p>The view model turns the flow into state and offers one action:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/notes/src/NotesViewModel.kt">notes/src/NotesViewModel.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-comment">// SPDX-License-Identifier: GPL-2.0-or-later</span>
+<span class="token-comment">// Copyright (C) 2026 Abhishek Sengar</span>
+
+<span class="token-keyword">import</span> androidx.lifecycle.<span class="token-type">ViewModel</span>
+<span class="token-keyword">import</span> androidx.lifecycle.viewModelScope
+<span class="token-keyword">import</span> dagger.hilt.android.lifecycle.<span class="token-type">HiltViewModel</span>
+<span class="token-keyword">import</span> javax.inject.<span class="token-type">Inject</span>
+<span class="token-keyword">import</span> kotlinx.coroutines.flow.<span class="token-type">SharingStarted</span>
+<span class="token-keyword">import</span> kotlinx.coroutines.flow.stateIn
+<span class="token-keyword">import</span> kotlinx.coroutines.launch
+
+<span class="token-keyword">private</span> <span class="token-keyword">const</span> <span class="token-keyword">val</span> STOP_TIMEOUT_MILLISECONDS = <span class="token-number">5_000L</span>
+
+<span class="token-annotation">@HiltViewModel</span>
+<span class="token-keyword">class</span> <span class="token-type">NotesViewModel</span> <span class="token-annotation">@Inject</span> constructor(<span class="token-keyword">private</span> <span class="token-keyword">val</span> noteDao: <span class="token-type">NoteDao</span>) : <span class="token-type">ViewModel</span>() {
+    <span class="token-keyword">val</span> notes = noteDao.observeAll()
+        .stateIn(viewModelScope, <span class="token-type">SharingStarted</span>.<span class="token-type">WhileSubscribed</span>(STOP_TIMEOUT_MILLISECONDS), emptyList())
+
+    <span class="token-keyword">fun</span> addNote(text: <span class="token-type">String</span>) {
+        viewModelScope.launch { noteDao.insert(<span class="token-type">Note</span>(text = text)) }
+    }
+}</code></pre></figure>
+<p><code>WhileSubscribed</code> stops observing a few seconds after the screen goes away, which saves battery but survives a rotation.</p>
+<p>The screen reads the state and never touches the database:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/notes/src/screens/NoteListScreen.kt">notes/src/screens/NoteListScreen.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@OptIn</span>(<span class="token-type">ExperimentalMaterial3Api</span>::<span class="token-keyword">class</span>)
+<span class="token-annotation">@Composable</span>
+<span class="token-keyword">fun</span> <span class="token-type">NoteListScreen</span>(onAddNote: () -&gt; <span class="token-type">Unit</span>, viewModel: <span class="token-type">NotesViewModel</span> = hiltViewModel()) {
+    <span class="token-keyword">val</span> notes <span class="token-keyword">by</span> viewModel.notes.collectAsStateWithLifecycle()
+
+    <span class="token-type">Scaffold</span>(
+        topBar = { <span class="token-type">TopAppBar</span>(title = { <span class="token-type">Text</span>(<span class="token-string">&quot;Notes&quot;</span>) }) },
+        floatingActionButton = {
+            <span class="token-type">FloatingActionButton</span>(onClick = onAddNote) {
+                <span class="token-type">Icon</span>(<span class="token-type">Icons</span>.<span class="token-type">Default</span>.<span class="token-type">EditNote</span>, contentDescription = <span class="token-string">&quot;Add note&quot;</span>)
+            }
+        },
+    ) { padding -&gt;
+        <span class="token-type">LazyColumn</span>(modifier = <span class="token-type">Modifier</span>.fillMaxSize(), contentPadding = padding) {
+            items(notes, key = { it.id }) { note -&gt; <span class="token-type">ListItem</span> { <span class="token-type">Text</span>(note.text) } }
+        }
+    }
+}</code></pre></figure>
+<p>Save a note and the list updates by itself, because the table changed.</p>
+<img class="phone" src="/site/media/screens/notes.webp" alt="The Notes app showing five saved notes" width="720" height="1560" loading="lazy">
+<h2 id="changing-the-table-later">Changing the table later</h2>
+<p>If you add a column after people have installed your app, increase the database <code>version</code> and describe the change:</p>
+<figure class="code" data-language="kotlin"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">val</span> addPinned = <span class="token-keyword">object</span> : <span class="token-type">Migration</span>(<span class="token-number">1</span>, <span class="token-number">2</span>) {
+    <span class="token-keyword">override</span> <span class="token-keyword">fun</span> migrate(db: <span class="token-type">SupportSQLiteDatabase</span>) {
+        db.execSQL(<span class="token-string">&quot;ALTER TABLE Note ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0&quot;</span>)
+    }
+}</code></pre></figure>
+<p>Pass it to <code>addMigrations</code> on the database builder. Without a migration, the app crashes when it opens the old database.</p>
+<h2 id="is-room-the-right-choice">Is Room the right choice?</h2>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">You want to store</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Lists of things you search or sort</td><td><code>room</code></td></tr><tr><td>A few settings, such as a theme choice</td><td><code>datastore</code></td></tr><tr><td>Photos and documents</td><td>Files</td></tr></tbody></table></div><section class="official"><h2 id="official-documentation">Official documentation</h2><ul class="link-list"><li><a href="https://developer.android.com/topic/architecture">Guide to app architecture</a> <span>How to organize screens, state and data as an app grows.</span></li><li><a href="https://developer.android.com/training/data-storage/room">Save data with Room</a> <span>Entities, DAOs, queries and migrations.</span></li><li><a href="https://developer.android.com/training/dependency-injection/hilt-android">Dependency injection with Hilt</a> <span>Modules, components and injected view models.</span></li></ul></section><nav class="neighbors" aria-label="More pages"><a class="previous" href="/site/tutorials/navigation/"><span>Previous</span>Move between screens</a><a class="next" href="/site/tutorials/rest-api-images/"><span>Next</span>Load a REST API and images</a></nav></article><nav class="contents" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#add-the-packages">Add the packages</a></li><li><a href="#describe-the-data">Describe the data</a></li><li><a href="#create-it-once">Create it once</a></li><li><a href="#connect-it-to-the-screen">Connect it to the screen</a></li><li><a href="#changing-the-table-later">Changing the table later</a></li><li><a href="#is-room-the-right-choice">Is Room the right choice?</a></li></ul></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "origin": "https://droidvault.github.io",
+  "repository": "https://github.com/DroidVault/DroidVault.github.io",
+  "name": "DroidVault",
+  "tagline": "Open tools and apps for Android",
+  "social_text": "DroidVault: open tools and apps for Android, including kpack, which turns Kotlin code into a running app",
+  "author": "Abhishek Sengar",
+  "author_profiles": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]
+}

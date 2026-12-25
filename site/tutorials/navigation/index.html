@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jetpack Compose Navigation with Type-Safe Routes</title>
+<meta name="description" content="Add screens to a Compose app with NavHost and type-safe serializable routes. Navigate forward, go back and pass arguments between screens in Kotlin.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/tutorials/navigation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="Jetpack Compose Navigation with Type-Safe Routes">
+<meta property="og:description" content="Add screens to a Compose app with NavHost and type-safe serializable routes. Navigate forward, go back and pass arguments between screens in Kotlin.">
+<meta property="og:url" content="https://droidvault.github.io/site/tutorials/navigation/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DroidVault: open tools and apps for Android, including kpack, which turns Kotlin code into a running app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://droidvault.github.io/site/tutorials/navigation/#page", "url": "https://droidvault.github.io/site/tutorials/navigation/", "name": "Jetpack Compose Navigation with Type-Safe Routes", "description": "Add screens to a Compose app with NavHost and type-safe serializable routes. Navigate forward, go back and pass arguments between screens in Kotlin.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}, "headline": "Jetpack Compose Navigation with Type-Safe Routes", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://droidvault.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12-24", "image": "https://droidvault.github.io/site/media/social-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://droidvault.github.io/site/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Move between screens", "item": "https://droidvault.github.io/site/tutorials/navigation/"}]}]}</script>
+</head>
+<body class="page-tutorial">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="reading"><nav class="sidebar" aria-label="Tutorials"><details open><summary>Tutorials</summary><ul><li><a data-nav href="/site/tutorials/first-app/">Your first Android app</a></li><li><a data-nav href="/site/tutorials/compose-basics/">Jetpack Compose basics</a></li><li><a data-nav aria-current="page" href="/site/tutorials/navigation/">Move between screens</a></li><li><a data-nav href="/site/tutorials/room-database/">Save data with Room</a></li><li><a data-nav href="/site/tutorials/rest-api-images/">Load a REST API and images</a></li><li><a data-nav href="/site/tutorials/touch-gestures/">Touch gestures and haptics</a></li><li><a data-nav href="/site/tutorials/sensors/">Tilt, shake and other sensors</a></li><li><a data-nav href="/site/tutorials/shortcuts-notifications/">App shortcuts and notifications</a></li><li><a data-nav href="/site/tutorials/emulator-adb/">Emulator and adb commands</a></li><li><a data-nav href="/site/tutorials/gradle-files/">Android Gradle files explained</a></li><li><a data-nav href="/site/tutorials/release-apk/">Sign and release your app</a></li></ul></details></nav><article class="prose"><h1 id="move-between-screens-with-compose-navigation">Move between screens with Compose navigation</h1>
+<p>Most apps have more than one screen. The navigation library keeps track of where the person is and makes the back button work.</p>
+<h2 id="add-the-package">Add the package</h2>
+<figure class="code" data-language="toml"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/notes/app.toml">notes/app.toml</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-type">name</span> = <span class="token-string">&quot;Kpack Notes&quot;</span>
+<span class="token-type">id</span> = <span class="token-string">&quot;com.example.notes&quot;</span>
+<span class="token-type">version</span> = <span class="token-string">&quot;1.0.0&quot;</span>
+<span class="token-type">packages</span> = [<span class="token-string">&quot;hilt&quot;</span>, <span class="token-string">&quot;icons&quot;</span>, <span class="token-string">&quot;navigation&quot;</span>, <span class="token-string">&quot;room&quot;</span>]</code></pre></figure>
+<p><code>navigation</code> also adds Kotlin serialization, which it uses for routes.</p>
+<h2 id="define-routes-and-connect-them">Define routes and connect them</h2>
+<p>Each screen gets a <strong>route</strong>, which is a small serializable type. <code>NavHost</code> links every route to the composable that draws it:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/notes/src/App.kt">notes/src/App.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-comment">// SPDX-License-Identifier: GPL-2.0-or-later</span>
+<span class="token-comment">// Copyright (C) 2026 Abhishek Sengar</span>
+
+<span class="token-keyword">import</span> androidx.compose.runtime.<span class="token-type">Composable</span>
+<span class="token-keyword">import</span> androidx.navigation.compose.<span class="token-type">NavHost</span>
+<span class="token-keyword">import</span> androidx.navigation.compose.composable
+<span class="token-keyword">import</span> androidx.navigation.compose.rememberNavController
+<span class="token-keyword">import</span> kotlinx.serialization.<span class="token-type">Serializable</span>
+
+<span class="token-annotation">@Serializable</span>
+<span class="token-keyword">object</span> <span class="token-type">NoteList</span>
+
+<span class="token-annotation">@Serializable</span>
+<span class="token-keyword">object</span> <span class="token-type">NoteEditor</span>
+
+<span class="token-annotation">@Composable</span>
+<span class="token-keyword">fun</span> <span class="token-type">App</span>() {
+    <span class="token-keyword">val</span> navigation = rememberNavController()
+
+    <span class="token-type">NavHost</span>(navigation, startDestination = <span class="token-type">NoteList</span>) {
+        composable&lt;<span class="token-type">NoteList</span>&gt; { <span class="token-type">NoteListScreen</span>(onAddNote = { navigation.navigate(<span class="token-type">NoteEditor</span>) }) }
+        composable&lt;<span class="token-type">NoteEditor</span>&gt; { <span class="token-type">NoteEditorScreen</span>(onDone = { navigation.popBackStack() }) }
+    }
+}</code></pre></figure>
+<p><code>startDestination</code> is the first screen. <code>navigate</code> opens another one on top, and <code>popBackStack</code> returns.</p>
+<h2 id="keep-screens-independent">Keep screens independent</h2>
+<p>Look at what the screens receive: <code>onAddNote</code> and <code>onDone</code>. They don't know about the navigation controller. That makes them easy to preview, test and reuse.</p>
+<h2 id="pass-data-to-a-screen">Pass data to a screen</h2>
+<p>Use a class instead of an object when a screen needs input. Its properties become the arguments:</p>
+<figure class="code" data-language="kotlin"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Serializable</span>
+<span class="token-keyword">data</span> <span class="token-keyword">class</span> <span class="token-type">NoteDetails</span>(<span class="token-keyword">val</span> noteId: <span class="token-type">Long</span>)
+
+composable&lt;<span class="token-type">NoteDetails</span>&gt; { entry -&gt;
+    <span class="token-keyword">val</span> details = entry.toRoute&lt;<span class="token-type">NoteDetails</span>&gt;()
+    <span class="token-type">NoteDetailsScreen</span>(details.noteId)
+}
+
+navigation.navigate(<span class="token-type">NoteDetails</span>(noteId = <span class="token-number">7</span>))</code></pre></figure>
+<p>Pass an id rather than the whole note. The screen then loads the current version, which can't be out of date.</p>
+<h2 id="the-back-stack">The back stack</h2>
+<p>Every <code>navigate</code> call adds a screen to a stack, and going back removes one. After a login screen you often want the opposite, so that back doesn't return there:</p>
+<figure class="code" data-language="kotlin"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code>navigation.navigate(<span class="token-type">Home</span>) {
+    popUpTo&lt;<span class="token-type">Login</span>&gt; { inclusive = <span class="token-keyword">true</span> }
+}</code></pre></figure>
+<h2 id="try-it">Try it</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> run examples/notes</code></pre></figure><section class="official"><h2 id="official-documentation">Official documentation</h2><ul class="link-list"><li><a href="https://developer.android.com/guide/navigation">Navigation with Compose</a> <span>Type-safe routes, arguments and the back stack.</span></li></ul></section><nav class="neighbors" aria-label="More pages"><a class="previous" href="/site/tutorials/compose-basics/"><span>Previous</span>Jetpack Compose basics</a><a class="next" href="/site/tutorials/room-database/"><span>Next</span>Save data with Room</a></nav></article><nav class="contents" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#add-the-package">Add the package</a></li><li><a href="#define-routes-and-connect-them">Define routes and connect them</a></li><li><a href="#keep-screens-independent">Keep screens independent</a></li><li><a href="#pass-data-to-a-screen">Pass data to a screen</a></li><li><a href="#the-back-stack">The back stack</a></li><li><a href="#try-it">Try it</a></li></ul></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

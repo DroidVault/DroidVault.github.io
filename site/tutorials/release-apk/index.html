@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign an Android APK and Build an App Bundle</title>
+<meta name="description" content="Create a keystore with keytool, build a signed and minified release APK, and make the Android App Bundle that Google Play asks for, all from the terminal.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/tutorials/release-apk/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="Sign an Android APK and Build an App Bundle">
+<meta property="og:description" content="Create a keystore with keytool, build a signed and minified release APK, and make the Android App Bundle that Google Play asks for, all from the terminal.">
+<meta property="og:url" content="https://droidvault.github.io/site/tutorials/release-apk/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DroidVault: open tools and apps for Android, including kpack, which turns Kotlin code into a running app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://droidvault.github.io/site/tutorials/release-apk/#page", "url": "https://droidvault.github.io/site/tutorials/release-apk/", "name": "Sign an Android APK and Build an App Bundle", "description": "Create a keystore with keytool, build a signed and minified release APK, and make the Android App Bundle that Google Play asks for, all from the terminal.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}, "headline": "Sign an Android APK and Build an App Bundle", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://droidvault.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12-24", "image": "https://droidvault.github.io/site/media/social-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://droidvault.github.io/site/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Sign and release your app", "item": "https://droidvault.github.io/site/tutorials/release-apk/"}]}]}</script>
+</head>
+<body class="page-tutorial">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="reading"><nav class="sidebar" aria-label="Tutorials"><details open><summary>Tutorials</summary><ul><li><a data-nav href="/site/tutorials/first-app/">Your first Android app</a></li><li><a data-nav href="/site/tutorials/compose-basics/">Jetpack Compose basics</a></li><li><a data-nav href="/site/tutorials/navigation/">Move between screens</a></li><li><a data-nav href="/site/tutorials/room-database/">Save data with Room</a></li><li><a data-nav href="/site/tutorials/rest-api-images/">Load a REST API and images</a></li><li><a data-nav href="/site/tutorials/touch-gestures/">Touch gestures and haptics</a></li><li><a data-nav href="/site/tutorials/sensors/">Tilt, shake and other sensors</a></li><li><a data-nav href="/site/tutorials/shortcuts-notifications/">App shortcuts and notifications</a></li><li><a data-nav href="/site/tutorials/emulator-adb/">Emulator and adb commands</a></li><li><a data-nav href="/site/tutorials/gradle-files/">Android Gradle files explained</a></li><li><a data-nav aria-current="page" href="/site/tutorials/release-apk/">Sign and release your app</a></li></ul></details></nav><article class="prose"><h1 id="sign-and-release-your-app">Sign and release your app</h1>
+<p>Android only installs signed apps. While you develop, a debug key is used automatically. For a release you need a key of your own.</p>
+<h2 id="1-create-a-keystore">1. Create a keystore</h2>
+<p>A keystore is a file that holds your key. Create it inside your app folder with <code>keytool</code>, which comes with every JDK:</p>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">keytool</span> <span class="token-annotation">-genkeypair</span> <span class="token-annotation">-keystore</span> release.jks <span class="token-annotation">-alias</span> upload <span class="token-annotation">-keyalg</span> RSA <span class="token-annotation">-keysize</span> 4096 <span class="token-annotation">-validity</span> 10000</code></pre></figure>
+<p>It asks for a password and a few details.</p>
+<aside class="note"><p>Keep a backup of this file and its password somewhere safe. Phones only accept an update signed with the same key. Never put the keystore in git. Apps made with <code>kpack new</code> already ignore it.</p></aside>
+<h2 id="2-tell-kpack-about-it">2. Tell kpack about it</h2>
+<figure class="code" data-language="toml"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-type">version</span> = <span class="token-string">&quot;1.0.0&quot;</span>
+<span class="token-type">version_code</span> = <span class="token-number">1</span>
+
+<span class="token-keyword">[release]</span>
+<span class="token-type">minify</span> = <span class="token-number">true</span>
+<span class="token-type">keystore</span> = <span class="token-string">&quot;release.jks&quot;</span>
+<span class="token-type">key_alias</span> = <span class="token-string">&quot;upload&quot;</span></code></pre></figure>
+<p><code>minify</code> removes code your app doesn't use, which makes it much smaller. Test the release build afterwards, because shrinking can remove code that is only reached through reflection.</p>
+<h2 id="3-build-the-apk">3. Build the APK</h2>
+<p>Pass the password through the environment so that it isn't stored in a file. This way it stays out of your shell history too:</p>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">read</span> <span class="token-annotation">-rs</span> KPACK_KEYSTORE_PASSWORD
+<span class="token-keyword">export</span> KPACK_KEYSTORE_PASSWORD
+<span class="token-keyword">kpack</span> apk <span class="token-annotation">--release</span></code></pre></figure>
+<p>The result is in <code>dist</code>. You can send this file to people or attach it to a GitHub release. They need to allow installs from that source on their phone.</p>
+<h2 id="4-check-the-signature">4. Check the signature</h2>
+<p><code>apksigner</code> is in the <code>build-tools</code> folder of your Android SDK:</p>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">apksigner</span> verify <span class="token-annotation">--print-certs</span> dist/MyApp-1.0.0-release.apk</code></pre></figure>
+<h2 id="5-make-a-bundle-for-google-play">5. Make a bundle for Google Play</h2>
+<p>Google Play asks for an <strong>Android App Bundle</strong> for new apps. Export the project and let Gradle build one with the same signing settings:</p>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> generate <span class="token-annotation">-o</span> ../myapp-android
+<span class="token-keyword">cd</span> ../myapp-android
+<span class="token-keyword">./gradlew</span> :app:bundleRelease</code></pre></figure>
+<p>If Gradle can't find Java, set <code>JAVA_HOME</code> to the JDK that <code>kpack doctor</code> shows. The bundle is <code>app/build/outputs/bundle/release/app-release.aab</code>.</p>
+<h2 id="6-before-each-update">6. Before each update</h2>
+<ul><li>Increase <code>version_code</code>. Phones and Google Play reject a lower number.</li><li>Change <code>version</code> to what people should see.</li><li>Install the release over the previous one and check that saved data is still there.</li><li>Check that <code>target_sdk</code> meets the current Google Play requirement.</li></ul><section class="official"><h2 id="official-documentation">Official documentation</h2><ul class="link-list"><li><a href="https://developer.android.com/studio/publish/app-signing">Sign your app</a> <span>Upload keys, app signing keys and Play App Signing.</span></li><li><a href="https://developer.android.com/guide/app-bundle">About Android App Bundles</a> <span>The format Google Play asks for.</span></li><li><a href="https://developer.android.com/google/play/requirements/target-sdk">Target API level requirements</a> <span>The lowest target_sdk Google Play accepts today.</span></li><li><a href="https://developer.android.com/docs/quality-guidelines/core-app-quality">Core app quality guidelines</a> <span>A checklist to run through before release.</span></li></ul></section><nav class="neighbors" aria-label="More pages"><a class="previous" href="/site/tutorials/gradle-files/"><span>Previous</span>Android Gradle files explained</a></nav></article><nav class="contents" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-create-a-keystore">1. Create a keystore</a></li><li><a href="#2-tell-kpack-about-it">2. Tell kpack about it</a></li><li><a href="#3-build-the-apk">3. Build the APK</a></li><li><a href="#4-check-the-signature">4. Check the signature</a></li><li><a href="#5-make-a-bundle-for-google-play">5. Make a bundle for Google Play</a></li><li><a href="#6-before-each-update">6. Before each update</a></li></ul></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

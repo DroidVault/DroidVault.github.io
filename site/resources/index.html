@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Official Android, Kotlin and Compose Documentation Links</title>
+<meta name="description" content="A short, checked list of official Android documentation: Compose, Kotlin, Room, sensors, adb, Gradle, signing and Google Play, with what each is for.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/resources/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="Official Android, Kotlin and Compose Documentation Links">
+<meta property="og:description" content="A short, checked list of official Android documentation: Compose, Kotlin, Room, sensors, adb, Gradle, signing and Google Play, with what each is for.">
+<meta property="og:url" content="https://droidvault.github.io/site/resources/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DroidVault: open tools and apps for Android, including kpack, which turns Kotlin code into a running app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://droidvault.github.io/site/resources/#page", "url": "https://droidvault.github.io/site/resources/", "name": "Official Android, Kotlin and Compose Documentation Links", "description": "A short, checked list of official Android documentation: Compose, Kotlin, Room, sensors, adb, Gradle, signing and Google Play, with what each is for.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://droidvault.github.io/site/resources/"}]}]}</script>
+</head>
+<body class="page-plain">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav aria-current="page" href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<header class="page-head wide">
+  <h1>Official Android and Kotlin resources</h1>
+  <p>The best places to go deeper, straight from the teams that make Android, Kotlin and the libraries kpack supports.</p>
+  <nav aria-label="Topics"><ul class="topic-jumps"><li><a href="#start-with-android-and-kotlin">Start with Android and Kotlin</a></li><li><a href="#jetpack-compose">Jetpack Compose</a></li><li><a href="#data-and-networking">Data and networking</a></li><li><a href="#device-features">Device features</a></li><li><a href="#build-test-and-publish">Build, test and publish</a></li></ul></nav>
+</header>
+
+<section class="wide start-path" aria-labelledby="new-to-android">
+  <h2 id="new-to-android">New to Android? Go in this order</h2>
+  <ol>
+    <li><a href="https://developer.android.com/studio">Install Android Studio</a><p>It brings the SDK, a JDK and the emulator, even if you write code elsewhere.</p></li>
+    <li><a href="https://kotlinlang.org/docs/kotlin-tour-welcome.html">Take the Kotlin tour</a><p>Short chapters you can run in the browser. Enough Kotlin to read any example here.</p></li>
+    <li><a href="https://developer.android.com/courses/android-basics-compose/course">Follow Android Basics with Compose</a><p>Google's free course. It assumes no programming experience.</p></li>
+  </ol>
+</section>
+
+<div class="wide topics">
+<section class="topic"><div class="topic-panel topic-green"><img src="/site/media/topics/start.svg" alt="" width="280" height="150"><h2 id="start-with-android-and-kotlin">Start with Android and Kotlin</h2><p>How Android works, and the language you write it in.</p><h3>Our tutorials</h3><ul><li><a href="/site/tutorials/first-app/">Your first Android app</a></li><li><a href="/site/tutorials/compose-basics/">Jetpack Compose basics</a></li><li><a href="/site/tutorials/room-database/">Save data with Room</a></li></ul></div><ul class="link-list"><li><a href="https://developer.android.com/get-started/overview">Android developer guides</a> <span>The official home for how Android apps work.</span></li><li><a href="https://developer.android.com/courses/android-basics-compose/course">Android Basics with Compose</a> <span>Google&#x27;s free course for people new to programming.</span></li><li><a href="https://kotlinlang.org/docs/kotlin-tour-welcome.html">Kotlin tour</a> <span>Learn Kotlin&#x27;s syntax in short, runnable chapters.</span></li><li><a href="https://kotlinlang.org/docs/home.html">Kotlin documentation</a> <span>The full language reference.</span></li><li><a href="https://developer.android.com/topic/architecture">Guide to app architecture</a> <span>How to organize screens, state and data as an app grows.</span></li></ul></section><section class="topic"><div class="topic-panel topic-blue"><img src="/site/media/topics/compose.svg" alt="" width="280" height="150"><h2 id="jetpack-compose">Jetpack Compose</h2><p>Describe a screen in Kotlin and let Android draw it.</p><h3>Our tutorials</h3><ul><li><a href="/site/tutorials/compose-basics/">Jetpack Compose basics</a></li><li><a href="/site/tutorials/navigation/">Move between screens</a></li><li><a href="/site/tutorials/touch-gestures/">Touch gestures and haptics</a></li><li><a href="/site/tutorials/gradle-files/">Android Gradle files explained</a></li></ul></div><ul class="link-list"><li><a href="https://developer.android.com/develop/ui/compose/documentation">Jetpack Compose documentation</a> <span>Layouts, components, theming and animation.</span></li><li><a href="https://developer.android.com/develop/ui/compose/mental-model">Thinking in Compose</a> <span>The ideas behind describing a UI instead of changing one.</span></li><li><a href="https://developer.android.com/develop/ui/compose/state">State in Compose</a> <span>remember, rememberSaveable and moving state up.</span></li><li><a href="https://developer.android.com/guide/navigation">Navigation with Compose</a> <span>Type-safe routes, arguments and the back stack.</span></li><li><a href="https://developer.android.com/develop/ui/compose/touch-input/pointer-input">Gestures in Compose</a> <span>Taps, drags, swipes and multi-touch.</span></li><li><a href="https://developer.android.com/develop/ui/compose/designsystems/material3">Material 3 for Compose</a> <span>Color schemes, type and the component set.</span></li><li><a href="https://developer.android.com/develop/ui/compose/bom">Compose BOM and library mapping</a> <span>How one version number keeps the Compose libraries in step.</span></li></ul></section><section class="topic"><div class="topic-panel topic-amber"><img src="/site/media/topics/data.svg" alt="" width="280" height="150"><h2 id="data-and-networking">Data and networking</h2><p>Keep things on the phone, and fetch the rest.</p><h3>Our tutorials</h3><ul><li><a href="/site/tutorials/room-database/">Save data with Room</a></li><li><a href="/site/tutorials/rest-api-images/">Load a REST API and images</a></li></ul></div><ul class="link-list"><li><a href="https://developer.android.com/training/data-storage/room">Save data with Room</a> <span>Entities, DAOs, queries and migrations.</span></li><li><a href="https://developer.android.com/training/dependency-injection/hilt-android">Dependency injection with Hilt</a> <span>Modules, components and injected view models.</span></li><li><a href="https://github.com/square/retrofit">Retrofit</a> <span>Turn an HTTP API into a Kotlin interface.</span></li><li><a href="https://coil-kt.github.io/coil/compose/">Coil</a> <span>Load and cache images in Compose.</span></li><li><a href="https://developer.android.com/kotlin/coroutines">Kotlin coroutines on Android</a> <span>Do slow work without freezing the screen.</span></li><li><a href="https://developer.android.com/privacy-and-security/security-config">Network security configuration</a> <span>Which certificates apps trust, and how to change that for debug builds.</span></li></ul></section><section class="topic"><div class="topic-panel topic-coral"><img src="/site/media/topics/device.svg" alt="" width="280" height="150"><h2 id="device-features">Device features</h2><p>Touch, motion, vibration and the home screen.</p><h3>Our tutorials</h3><ul><li><a href="/site/tutorials/touch-gestures/">Touch gestures and haptics</a></li><li><a href="/site/tutorials/sensors/">Tilt, shake and other sensors</a></li><li><a href="/site/tutorials/shortcuts-notifications/">App shortcuts and notifications</a></li></ul></div><ul class="link-list"><li><a href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview">Sensors overview</a> <span>Motion, position and environment sensors.</span></li><li><a href="https://developer.android.com/develop/ui/compose/system/shortcuts">App shortcuts</a> <span>Actions on a long press of the launcher icon.</span></li><li><a href="https://developer.android.com/develop/ui/views/notifications">Notifications</a> <span>Channels, importance, actions and permission.</span></li><li><a href="https://developer.android.com/develop/ui/views/haptics/haptics-principles">Haptic feedback principles</a> <span>When a vibration helps and when it annoys.</span></li><li><a href="https://developer.android.com/guide/topics/permissions/overview">Permissions on Android</a> <span>What needs asking, and how to ask well.</span></li></ul></section><section class="topic"><div class="topic-panel topic-night"><img src="/site/media/topics/publish.svg" alt="" width="280" height="150"><h2 id="build-test-and-publish">Build, test and publish</h2><p>From the command line to Google Play.</p><h3>Our tutorials</h3><ul><li><a href="/site/tutorials/first-app/">Your first Android app</a></li><li><a href="/site/tutorials/emulator-adb/">Emulator and adb commands</a></li><li><a href="/site/tutorials/gradle-files/">Android Gradle files explained</a></li><li><a href="/site/tutorials/release-apk/">Sign and release your app</a></li></ul></div><ul class="link-list"><li><a href="https://developer.android.com/studio">Download Android Studio</a> <span>Includes the SDK, a JDK and the emulator that kpack uses.</span></li><li><a href="https://developer.android.com/tools">Command-line tools</a> <span>sdkmanager, avdmanager, adb and the rest.</span></li><li><a href="https://developer.android.com/studio/run/emulator-commandline">Start the emulator from the command line</a> <span>Every emulator option.</span></li><li><a href="https://developer.android.com/tools/adb">Android Debug Bridge (adb)</a> <span>Install, inspect and control a device.</span></li><li><a href="https://developer.android.com/tools/logcat">Logcat command-line tool</a> <span>Read and filter device logs.</span></li><li><a href="https://developer.android.com/build/releases/gradle-plugin">Android Gradle plugin release notes</a> <span>Which plugin, Gradle and JDK versions work together.</span></li><li><a href="https://developer.android.com/build">Configure your build</a> <span>How Gradle builds an Android app.</span></li><li><a href="https://developer.android.com/studio/publish/app-signing">Sign your app</a> <span>Upload keys, app signing keys and Play App Signing.</span></li><li><a href="https://developer.android.com/guide/app-bundle">About Android App Bundles</a> <span>The format Google Play asks for.</span></li><li><a href="https://developer.android.com/google/play/requirements/target-sdk">Target API level requirements</a> <span>The lowest target_sdk Google Play accepts today.</span></li><li><a href="https://developer.android.com/docs/quality-guidelines/core-app-quality">Core app quality guidelines</a> <span>A checklist to run through before release.</span></li></ul></section>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

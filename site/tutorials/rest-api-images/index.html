@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call a REST API in Compose with Retrofit and Coil</title>
+<meta name="description" content="Fetch JSON with Retrofit, keep loading and error states in a ViewModel, and show a grid of remote images with Coil in a Jetpack Compose Android app.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/tutorials/rest-api-images/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="Call a REST API in Compose with Retrofit and Coil">
+<meta property="og:description" content="Fetch JSON with Retrofit, keep loading and error states in a ViewModel, and show a grid of remote images with Coil in a Jetpack Compose Android app.">
+<meta property="og:url" content="https://droidvault.github.io/site/tutorials/rest-api-images/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DroidVault: open tools and apps for Android, including kpack, which turns Kotlin code into a running app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://droidvault.github.io/site/tutorials/rest-api-images/#page", "url": "https://droidvault.github.io/site/tutorials/rest-api-images/", "name": "Call a REST API in Compose with Retrofit and Coil", "description": "Fetch JSON with Retrofit, keep loading and error states in a ViewModel, and show a grid of remote images with Coil in a Jetpack Compose Android app.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}, "headline": "Call a REST API in Compose with Retrofit and Coil", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://droidvault.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12-24", "image": "https://droidvault.github.io/site/media/social-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://droidvault.github.io/site/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Load a REST API and images", "item": "https://droidvault.github.io/site/tutorials/rest-api-images/"}]}]}</script>
+</head>
+<body class="page-tutorial">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="reading"><nav class="sidebar" aria-label="Tutorials"><details open><summary>Tutorials</summary><ul><li><a data-nav href="/site/tutorials/first-app/">Your first Android app</a></li><li><a data-nav href="/site/tutorials/compose-basics/">Jetpack Compose basics</a></li><li><a data-nav href="/site/tutorials/navigation/">Move between screens</a></li><li><a data-nav href="/site/tutorials/room-database/">Save data with Room</a></li><li><a data-nav aria-current="page" href="/site/tutorials/rest-api-images/">Load a REST API and images</a></li><li><a data-nav href="/site/tutorials/touch-gestures/">Touch gestures and haptics</a></li><li><a data-nav href="/site/tutorials/sensors/">Tilt, shake and other sensors</a></li><li><a data-nav href="/site/tutorials/shortcuts-notifications/">App shortcuts and notifications</a></li><li><a data-nav href="/site/tutorials/emulator-adb/">Emulator and adb commands</a></li><li><a data-nav href="/site/tutorials/gradle-files/">Android Gradle files explained</a></li><li><a data-nav href="/site/tutorials/release-apk/">Sign and release your app</a></li></ul></details></nav><article class="prose"><h1 id="load-a-rest-api-and-show-images">Load a REST API and show images</h1>
+<p>This app asks a web service for a list of photos and shows them in a grid. It also handles the moments when the network is slow or missing.</p>
+<img class="shot" src="/site/media/showcase-gallery.webp" alt="The Photo Gallery app beside its Retrofit code" width="2400" height="1080">
+<h2 id="add-the-packages">Add the packages</h2>
+<figure class="code" data-language="toml"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/gallery/app.toml">gallery/app.toml</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-type">name</span> = <span class="token-string">&quot;Photo Gallery&quot;</span>
+<span class="token-type">id</span> = <span class="token-string">&quot;com.example.gallery&quot;</span>
+<span class="token-type">version</span> = <span class="token-string">&quot;1.0.0&quot;</span>
+<span class="token-type">packages</span> = [<span class="token-string">&quot;retrofit&quot;</span>, <span class="token-string">&quot;coil&quot;</span>]</code></pre></figure>
+<p>Retrofit talks to the web service and Coil loads the images. kpack adds JSON support and the internet permission along with them.</p>
+<h2 id="describe-the-service">Describe the service</h2>
+<p>Retrofit turns an interface into working network code. Each function is one request:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/gallery/src/PhotoService.kt">gallery/src/PhotoService.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-comment">// SPDX-License-Identifier: GPL-2.0-or-later</span>
+<span class="token-comment">// Copyright (C) 2026 Abhishek Sengar</span>
+
+<span class="token-keyword">import</span> kotlinx.serialization.<span class="token-type">Serializable</span>
+<span class="token-keyword">import</span> kotlinx.serialization.json.<span class="token-type">Json</span>
+<span class="token-keyword">import</span> okhttp3.<span class="token-type">MediaType</span>.<span class="token-type">Companion</span>.toMediaType
+<span class="token-keyword">import</span> retrofit2.<span class="token-type">Retrofit</span>
+<span class="token-keyword">import</span> retrofit2.converter.kotlinx.serialization.asConverterFactory
+<span class="token-keyword">import</span> retrofit2.create
+<span class="token-keyword">import</span> retrofit2.http.GET
+<span class="token-keyword">import</span> retrofit2.http.<span class="token-type">Query</span>
+
+<span class="token-annotation">@Serializable</span>
+<span class="token-keyword">data</span> <span class="token-keyword">class</span> <span class="token-type">Photo</span>(<span class="token-keyword">val</span> id: <span class="token-type">String</span>, <span class="token-keyword">val</span> author: <span class="token-type">String</span>) {
+    <span class="token-keyword">val</span> thumbnailUrl get() = <span class="token-string">&quot;https://picsum.photos/id/$id/600/600&quot;</span>
+}
+
+<span class="token-keyword">interface</span> <span class="token-type">PhotoService</span> {
+    <span class="token-annotation">@GET</span>(<span class="token-string">&quot;v2/list&quot;</span>)
+    <span class="token-keyword">suspend</span> <span class="token-keyword">fun</span> listPhotos(<span class="token-annotation">@Query</span>(<span class="token-string">&quot;limit&quot;</span>) limit: <span class="token-type">Int</span>): <span class="token-type">List</span>&lt;<span class="token-type">Photo</span>&gt;
+}
+
+<span class="token-keyword">private</span> <span class="token-keyword">val</span> json = <span class="token-type">Json</span> { ignoreUnknownKeys = <span class="token-keyword">true</span> }
+
+<span class="token-keyword">val</span> photoService: <span class="token-type">PhotoService</span> = <span class="token-type">Retrofit</span>.<span class="token-type">Builder</span>()
+    .baseUrl(<span class="token-string">&quot;https://picsum.photos/&quot;</span>)
+    .addConverterFactory(json.asConverterFactory(<span class="token-string">&quot;application/json&quot;</span>.toMediaType()))
+    .build()
+    .create()</code></pre></figure>
+<p><code>Photo</code> lists only the fields the app needs. <code>ignoreUnknownKeys</code> skips the rest.</p>
+<h2 id="model-every-state">Model every state</h2>
+<p>A screen that loads data is always in one of three states. Naming them means you can't forget one:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/gallery/src/GalleryViewModel.kt">gallery/src/GalleryViewModel.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">sealed</span> <span class="token-keyword">interface</span> <span class="token-type">GalleryState</span> {
+    <span class="token-keyword">data</span> <span class="token-keyword">object</span> <span class="token-type">Loading</span> : <span class="token-type">GalleryState</span>
+    <span class="token-keyword">data</span> <span class="token-keyword">object</span> <span class="token-type">Failed</span> : <span class="token-type">GalleryState</span>
+    <span class="token-keyword">data</span> <span class="token-keyword">class</span> <span class="token-type">Loaded</span>(<span class="token-keyword">val</span> photos: <span class="token-type">List</span>&lt;<span class="token-type">Photo</span>&gt;) : <span class="token-type">GalleryState</span>
+}
+
+<span class="token-keyword">class</span> <span class="token-type">GalleryViewModel</span> : <span class="token-type">ViewModel</span>() {
+    <span class="token-keyword">var</span> state <span class="token-keyword">by</span> mutableStateOf&lt;<span class="token-type">GalleryState</span>&gt;(<span class="token-type">GalleryState</span>.<span class="token-type">Loading</span>)
+        <span class="token-keyword">private</span> set
+
+    <span class="token-keyword">init</span> {
+        load()
+    }
+
+    <span class="token-keyword">fun</span> load() {
+        state = <span class="token-type">GalleryState</span>.<span class="token-type">Loading</span>
+        viewModelScope.launch {
+            state = <span class="token-keyword">try</span> {
+                <span class="token-type">GalleryState</span>.<span class="token-type">Loaded</span>(photoService.listPhotos(PHOTO_LIMIT))
+            } <span class="token-keyword">catch</span> (error: <span class="token-type">IOException</span>) {
+                <span class="token-type">GalleryState</span>.<span class="token-type">Failed</span>
+            } <span class="token-keyword">catch</span> (error: <span class="token-type">HttpException</span>) {
+                <span class="token-type">GalleryState</span>.<span class="token-type">Failed</span>
+            }
+        }
+    }
+}</code></pre></figure>
+<p><code>viewModelScope.launch</code> starts the request without freezing the screen, and stops it if the screen closes for good. <code>IOException</code> means the network failed. <code>HttpException</code> means the server answered with an error.</p>
+<h2 id="draw-each-state">Draw each state</h2>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/gallery/src/App.kt">gallery/src/App.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@OptIn</span>(<span class="token-type">ExperimentalMaterial3Api</span>::<span class="token-keyword">class</span>)
+<span class="token-annotation">@Composable</span>
+<span class="token-keyword">fun</span> <span class="token-type">App</span>(viewModel: <span class="token-type">GalleryViewModel</span> = viewModel()) {
+    <span class="token-type">Scaffold</span>(topBar = { <span class="token-type">TopAppBar</span>(title = { <span class="token-type">Text</span>(<span class="token-string">&quot;Gallery&quot;</span>) }) }) { padding -&gt;
+        <span class="token-type">Box</span>(<span class="token-type">Modifier</span>.fillMaxSize().padding(padding), contentAlignment = <span class="token-type">Alignment</span>.<span class="token-type">Center</span>) {
+            <span class="token-keyword">when</span> (<span class="token-keyword">val</span> state = viewModel.state) {
+                <span class="token-type">GalleryState</span>.<span class="token-type">Loading</span> -&gt; <span class="token-type">CircularProgressIndicator</span>()
+                <span class="token-type">GalleryState</span>.<span class="token-type">Failed</span> -&gt; <span class="token-type">RetryMessage</span>(onRetry = viewModel::load)
+                <span class="token-keyword">is</span> <span class="token-type">GalleryState</span>.<span class="token-type">Loaded</span> -&gt; <span class="token-type">PhotoGrid</span>(state.photos)
+            }
+        }
+    }
+}
+
+<span class="token-annotation">@Composable</span>
+<span class="token-keyword">private</span> <span class="token-keyword">fun</span> <span class="token-type">PhotoGrid</span>(photos: <span class="token-type">List</span>&lt;<span class="token-type">Photo</span>&gt;) {
+    <span class="token-type">LazyVerticalGrid</span>(
+        columns = <span class="token-type">GridCells</span>.<span class="token-type">Adaptive</span>(minSize = <span class="token-number">150.</span>dp),
+        modifier = <span class="token-type">Modifier</span>.fillMaxSize(),
+        contentPadding = <span class="token-type">PaddingValues</span>(<span class="token-number">16.</span>dp),
+        horizontalArrangement = <span class="token-type">Arrangement</span>.spacedBy(<span class="token-number">12.</span>dp),
+        verticalArrangement = <span class="token-type">Arrangement</span>.spacedBy(<span class="token-number">12.</span>dp),
+    ) {
+        items(photos, key = { it.id }) { photo -&gt; <span class="token-type">PhotoTile</span>(photo) }
+    }
+}
+
+<span class="token-annotation">@Composable</span>
+<span class="token-keyword">private</span> <span class="token-keyword">fun</span> <span class="token-type">PhotoTile</span>(photo: <span class="token-type">Photo</span>) {
+    <span class="token-type">Column</span>(verticalArrangement = <span class="token-type">Arrangement</span>.spacedBy(<span class="token-number">4.</span>dp)) {
+        <span class="token-type">AsyncImage</span>(
+            model = photo.thumbnailUrl,
+            contentDescription = <span class="token-string">&quot;Photo by ${photo.author}&quot;</span>,
+            modifier = <span class="token-type">Modifier</span>.aspectRatio(<span class="token-number">1f</span>).clip(<span class="token-type">RoundedCornerShape</span>(<span class="token-number">16.</span>dp)),
+        )
+        <span class="token-type">Text</span>(photo.author, style = <span class="token-type">MaterialTheme</span>.typography.labelLarge)
+    }
+}</code></pre></figure>
+<p><code>AsyncImage</code> downloads the picture, keeps a copy and scales it to fit. The <code>aspectRatio</code> reserves the space beforehand, so the grid doesn't jump while pictures arrive.</p>
+<h2 id="try-the-error-state">Try the error state</h2>
+<p>Turn on airplane mode in the emulator and start the app again. You should see the message and the <strong>Try again</strong> button. Turn airplane mode off and press it.</p>
+<h2 id="if-every-request-fails">If every request fails</h2>
+<ul><li><strong>Trust anchor for certification path not found.</strong> Your network inspects HTTPS traffic, which is common in offices. Try another network.</li><li><strong>Cleartext communication not permitted.</strong> Android blocks <code>http://</code> addresses. Use <code>https://</code>.</li><li><strong>Unable to resolve host.</strong> The emulator has no internet connection. Restart it.</li></ul>
+<p>Run <code>kpack logs</code> while you test to see messages from your own <code>Log</code> calls.</p><section class="official"><h2 id="official-documentation">Official documentation</h2><ul class="link-list"><li><a href="https://github.com/square/retrofit">Retrofit</a> <span>Turn an HTTP API into a Kotlin interface.</span></li><li><a href="https://coil-kt.github.io/coil/compose/">Coil</a> <span>Load and cache images in Compose.</span></li><li><a href="https://developer.android.com/kotlin/coroutines">Kotlin coroutines on Android</a> <span>Do slow work without freezing the screen.</span></li><li><a href="https://developer.android.com/privacy-and-security/security-config">Network security configuration</a> <span>Which certificates apps trust, and how to change that for debug builds.</span></li></ul></section><nav class="neighbors" aria-label="More pages"><a class="previous" href="/site/tutorials/room-database/"><span>Previous</span>Save data with Room</a><a class="next" href="/site/tutorials/touch-gestures/"><span>Next</span>Touch gestures and haptics</a></nav></article><nav class="contents" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#add-the-packages">Add the packages</a></li><li><a href="#describe-the-service">Describe the service</a></li><li><a href="#model-every-state">Model every state</a></li><li><a href="#draw-each-state">Draw each state</a></li><li><a href="#try-the-error-state">Try the error state</a></li><li><a href="#if-every-request-fails">If every request fails</a></li></ul></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Source Android Apps in Kotlin Compose</title>
+<meta name="description" content="Four open source Kotlin Compose apps: gestures and sensors, a Retrofit photo gallery, a Room notes app and a counter. Run each with one kpack command.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/apps/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="Open Source Android Apps in Kotlin Compose">
+<meta property="og:description" content="Four open source Kotlin Compose apps: gestures and sensors, a Retrofit photo gallery, a Room notes app and a counter. Run each with one kpack command.">
+<meta property="og:url" content="https://droidvault.github.io/site/apps/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DroidVault: open tools and apps for Android, including kpack, which turns Kotlin code into a running app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://droidvault.github.io/site/apps/#page", "url": "https://droidvault.github.io/site/apps/", "name": "Open Source Android Apps in Kotlin Compose", "description": "Four open source Kotlin Compose apps: gestures and sensors, a Retrofit photo gallery, a Room notes app and a counter. Run each with one kpack command.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Apps", "item": "https://droidvault.github.io/site/apps/"}]}]}</script>
+</head>
+<body class="page-plain">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav aria-current="page" href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<header class="wide page-head">
+  <h1>Android apps</h1>
+  <p>Complete, free software apps you can run, read and learn from. Each one is just Kotlin files and an <code>app.toml</code>, built with <a href="/site/kpack/">kpack</a>.</p>
+</header>
+<section class="wide example" aria-labelledby="touch-lab">
+  <figure class="showcase">
+    <img src="/site/media/showcase-touch.webp" alt="Four Touch Lab screens showing gestures, painting, motion and phone features" width="2400" height="1080">
+    <figcaption>
+      <div><h2 id="touch-lab">Touch Lab</h2><p>What a phone can do that a laptop can't: long press, swipe, drag, pinch, multi-finger painting, tilt, shake, compass, camera, voice, fingerprint, flashlight, notifications and launcher shortcuts. Needs Android 13 or newer.</p></div>
+      <div class="example-links"><a class="button" href="/site/tutorials/touch-gestures/">Read the tutorial</a><a class="button" href="https://github.com/DroidVault/DroidVault.github.io/tree/main/examples/touchlab">View the code</a></div>
+    </figcaption>
+  </figure>
+</section>
+<section class="wide example" aria-labelledby="photo-gallery">
+  <figure class="showcase">
+    <img src="/site/media/showcase-gallery.webp" alt="The Photo Gallery app beside its Retrofit code" width="2400" height="1080" loading="lazy">
+    <figcaption>
+      <div><h2 id="photo-gallery">Photo Gallery</h2><p>Loads a list from a REST API with Retrofit and shows the pictures with Coil, including loading and error states. Photos come from <a href="https://picsum.photos/">Lorem Picsum</a>.</p></div>
+      <div class="example-links"><a class="button" href="/site/tutorials/rest-api-images/">Read the tutorial</a><a class="button" href="https://github.com/DroidVault/DroidVault.github.io/tree/main/examples/gallery">View the code</a></div>
+    </figcaption>
+  </figure>
+</section>
+<section class="wide example" aria-labelledby="notes">
+  <figure class="showcase">
+    <img src="/site/media/showcase-notes.webp" alt="The Notes app on two phones beside its Room database code" width="2400" height="1080" loading="lazy">
+    <figcaption>
+      <div><h2 id="notes">Notes</h2><p>Two screens, a Room database and Hilt. Notes stay on the phone after a restart.</p></div>
+      <div class="example-links"><a class="button" href="/site/tutorials/room-database/">Read the tutorial</a><a class="button" href="https://github.com/DroidVault/DroidVault.github.io/tree/main/examples/notes">View the code</a></div>
+    </figcaption>
+  </figure>
+</section>
+<section class="wide example" aria-labelledby="counter">
+  <figure class="showcase">
+    <img src="/site/media/showcase-watch.webp" alt="The counter app beside its code and the kpack watch output" width="2400" height="1080" loading="lazy">
+    <figcaption>
+      <div><h2 id="counter">Counter</h2><p>The starter app that <code>kpack new</code> creates. One composable, one button and state that survives rotation.</p></div>
+      <div class="example-links"><a class="button" href="/site/tutorials/first-app/">Read the tutorial</a><a class="button" href="https://github.com/DroidVault/DroidVault.github.io/tree/main/examples/counter">View the code</a></div>
+    </figcaption>
+  </figure>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

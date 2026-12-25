@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android Emulator and adb Commands You Will Use</title>
+<meta name="description" content="List and start AVDs from the terminal, install an APK with adb, read logcat, take screenshots, send taps and simulate sensors on the Android emulator.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/tutorials/emulator-adb/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="Android Emulator and adb Commands You Will Use">
+<meta property="og:description" content="List and start AVDs from the terminal, install an APK with adb, read logcat, take screenshots, send taps and simulate sensors on the Android emulator.">
+<meta property="og:url" content="https://droidvault.github.io/site/tutorials/emulator-adb/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DroidVault: open tools and apps for Android, including kpack, which turns Kotlin code into a running app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://droidvault.github.io/site/tutorials/emulator-adb/#page", "url": "https://droidvault.github.io/site/tutorials/emulator-adb/", "name": "Android Emulator and adb Commands You Will Use", "description": "List and start AVDs from the terminal, install an APK with adb, read logcat, take screenshots, send taps and simulate sensors on the Android emulator.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}, "headline": "Android Emulator and adb Commands You Will Use", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://droidvault.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12-24", "image": "https://droidvault.github.io/site/media/social-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://droidvault.github.io/site/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Emulator and adb commands", "item": "https://droidvault.github.io/site/tutorials/emulator-adb/"}]}]}</script>
+</head>
+<body class="page-tutorial">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="reading"><nav class="sidebar" aria-label="Tutorials"><details open><summary>Tutorials</summary><ul><li><a data-nav href="/site/tutorials/first-app/">Your first Android app</a></li><li><a data-nav href="/site/tutorials/compose-basics/">Jetpack Compose basics</a></li><li><a data-nav href="/site/tutorials/navigation/">Move between screens</a></li><li><a data-nav href="/site/tutorials/room-database/">Save data with Room</a></li><li><a data-nav href="/site/tutorials/rest-api-images/">Load a REST API and images</a></li><li><a data-nav href="/site/tutorials/touch-gestures/">Touch gestures and haptics</a></li><li><a data-nav href="/site/tutorials/sensors/">Tilt, shake and other sensors</a></li><li><a data-nav href="/site/tutorials/shortcuts-notifications/">App shortcuts and notifications</a></li><li><a data-nav aria-current="page" href="/site/tutorials/emulator-adb/">Emulator and adb commands</a></li><li><a data-nav href="/site/tutorials/gradle-files/">Android Gradle files explained</a></li><li><a data-nav href="/site/tutorials/release-apk/">Sign and release your app</a></li></ul></details></nav><article class="prose"><h1 id="android-emulator-and-adb-commands">Android emulator and adb commands</h1>
+<p>kpack starts emulators and installs apps for you. When you want to look closer, these are the commands to know.</p>
+<h2 id="find-the-tools">Find the tools</h2>
+<p><code>emulator</code> and <code>adb</code> are part of the Android SDK. On macOS, add them to your path like this:</p>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">export</span> ANDROID_HOME=<span class="token-string">&quot;$HOME/Library/Android/sdk&quot;</span>
+<span class="token-keyword">export</span> PATH=<span class="token-string">&quot;$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH&quot;</span></code></pre></figure>
+<p>On Linux the SDK is usually in <code>~/Android/Sdk</code>, and on Windows in <code>%LOCALAPPDATA%\Android\Sdk</code>.</p>
+<h2 id="start-an-emulator">Start an emulator</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">emulator</span> <span class="token-annotation">-list-avds</span>
+<span class="token-keyword">emulator</span> <span class="token-annotation">-avd</span> Pixel_7_Pro
+<span class="token-keyword">emulator</span> <span class="token-annotation">-avd</span> Pixel_7_Pro <span class="token-annotation">-no-window</span> <span class="token-annotation">-no-audio</span></code></pre></figure>
+<p>The last form has no window, which is useful in scripts. <code>kpack run --headless</code> does the same.</p>
+<h2 id="see-connected-devices">See connected devices</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">adb</span> devices</code></pre></figure>
+<p>With more than one device, choose one with <code>-s</code>:</p>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">adb</span> <span class="token-annotation">-s</span> emulator-5554 shell getprop ro.build.version.release</code></pre></figure>
+<h2 id="install-and-start-apps">Install and start apps</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">adb</span> install <span class="token-annotation">-r</span> myapp.apk
+<span class="token-keyword">adb</span> shell am start <span class="token-annotation">-n</span> com.example.counter/.MainActivity
+<span class="token-keyword">adb</span> shell am force-stop com.example.counter
+<span class="token-keyword">adb</span> uninstall com.example.counter</code></pre></figure>
+<p><code>-r</code> replaces an installed app and keeps its data. Uninstalling deletes the data.</p>
+<h2 id="read-logs">Read logs</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">adb</span> logcat <span class="token-annotation">-s</span> MyTag
+<span class="token-keyword">adb</span> logcat <span class="token-annotation">-b</span> crash <span class="token-annotation">-d</span>
+<span class="token-keyword">adb</span> logcat <span class="token-annotation">-c</span></code></pre></figure>
+<p>The first shows only your own tag, the second prints recent crashes and the third clears the log. For one app, <code>kpack logs</code> is quicker.</p>
+<h2 id="screenshots-and-recordings">Screenshots and recordings</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">adb</span> exec-out screencap <span class="token-annotation">-p</span> &gt; screen.png
+<span class="token-keyword">adb</span> shell screenrecord /sdcard/demo.mp4
+<span class="token-keyword">adb</span> pull /sdcard/demo.mp4</code></pre></figure>
+<p>Stop the recording with Ctrl+C.</p>
+<h2 id="send-touches">Send touches</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">adb</span> shell input tap 540 1200
+<span class="token-keyword">adb</span> shell input swipe 540 1600 540 600 300
+<span class="token-keyword">adb</span> shell input text hello
+<span class="token-keyword">adb</span> shell input keyevent BACK</code></pre></figure>
+<p>A long press is a swipe that doesn't move:</p>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">adb</span> shell input swipe 540 1200 540 1200 900</code></pre></figure>
+<h2 id="test-difficult-situations">Test difficult situations</h2>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Command</th><th scope="col">What it tests</th></tr></thead><tbody><tr><td><code>adb shell cmd uimode night yes</code></td><td>Dark mode</td></tr><tr><td><code>adb shell settings put system font_scale 1.5</code></td><td>Large text</td></tr><tr><td><code>adb shell pm clear com.example.counter</code></td><td>A first launch; deletes the app's data</td></tr><tr><td><code>adb emu sensor set acceleration 4:7:4</code></td><td>A tilted phone</td></tr><tr><td><code>adb emu geo fix -122.084 37.422</code></td><td>A location, longitude first</td></tr></tbody></table></div>
+<h2 id="common-problems">Common problems</h2>
+<ul><li><strong>INSTALL_FAILED_UPDATE_INCOMPATIBLE.</strong> The installed copy was signed with another key. Uninstall it first, which also deletes its data.</li><li><strong>device offline.</strong> Run <code>adb kill-server</code>, then <code>adb devices</code>.</li><li><strong>INSTALL_FAILED_OLDER_SDK.</strong> The emulator is older than your app's <code>min_sdk</code>. Use a newer AVD.</li></ul><section class="official"><h2 id="official-documentation">Official documentation</h2><ul class="link-list"><li><a href="https://developer.android.com/tools">Command-line tools</a> <span>sdkmanager, avdmanager, adb and the rest.</span></li><li><a href="https://developer.android.com/studio/run/emulator-commandline">Start the emulator from the command line</a> <span>Every emulator option.</span></li><li><a href="https://developer.android.com/tools/adb">Android Debug Bridge (adb)</a> <span>Install, inspect and control a device.</span></li><li><a href="https://developer.android.com/tools/logcat">Logcat command-line tool</a> <span>Read and filter device logs.</span></li></ul></section><nav class="neighbors" aria-label="More pages"><a class="previous" href="/site/tutorials/shortcuts-notifications/"><span>Previous</span>App shortcuts and notifications</a><a class="next" href="/site/tutorials/gradle-files/"><span>Next</span>Android Gradle files explained</a></nav></article><nav class="contents" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#find-the-tools">Find the tools</a></li><li><a href="#start-an-emulator">Start an emulator</a></li><li><a href="#see-connected-devices">See connected devices</a></li><li><a href="#install-and-start-apps">Install and start apps</a></li><li><a href="#read-logs">Read logs</a></li><li><a href="#screenshots-and-recordings">Screenshots and recordings</a></li><li><a href="#send-touches">Send touches</a></li><li><a href="#test-difficult-situations">Test difficult situations</a></li><li><a href="#common-problems">Common problems</a></li></ul></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

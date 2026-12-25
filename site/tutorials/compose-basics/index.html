@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jetpack Compose Basics: Composables, State and Layout</title>
+<meta name="description" content="Learn Jetpack Compose with small working examples: composable functions, remember and rememberSaveable, columns, modifiers, lists and text input.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/tutorials/compose-basics/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="Jetpack Compose Basics: Composables, State and Layout">
+<meta property="og:description" content="Learn Jetpack Compose with small working examples: composable functions, remember and rememberSaveable, columns, modifiers, lists and text input.">
+<meta property="og:url" content="https://droidvault.github.io/site/tutorials/compose-basics/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DroidVault: open tools and apps for Android, including kpack, which turns Kotlin code into a running app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://droidvault.github.io/site/tutorials/compose-basics/#page", "url": "https://droidvault.github.io/site/tutorials/compose-basics/", "name": "Jetpack Compose Basics: Composables, State and Layout", "description": "Learn Jetpack Compose with small working examples: composable functions, remember and rememberSaveable, columns, modifiers, lists and text input.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}, "headline": "Jetpack Compose Basics: Composables, State and Layout", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://droidvault.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12-24", "image": "https://droidvault.github.io/site/media/social-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://droidvault.github.io/site/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Jetpack Compose basics", "item": "https://droidvault.github.io/site/tutorials/compose-basics/"}]}]}</script>
+</head>
+<body class="page-tutorial">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="reading"><nav class="sidebar" aria-label="Tutorials"><details open><summary>Tutorials</summary><ul><li><a data-nav href="/site/tutorials/first-app/">Your first Android app</a></li><li><a data-nav aria-current="page" href="/site/tutorials/compose-basics/">Jetpack Compose basics</a></li><li><a data-nav href="/site/tutorials/navigation/">Move between screens</a></li><li><a data-nav href="/site/tutorials/room-database/">Save data with Room</a></li><li><a data-nav href="/site/tutorials/rest-api-images/">Load a REST API and images</a></li><li><a data-nav href="/site/tutorials/touch-gestures/">Touch gestures and haptics</a></li><li><a data-nav href="/site/tutorials/sensors/">Tilt, shake and other sensors</a></li><li><a data-nav href="/site/tutorials/shortcuts-notifications/">App shortcuts and notifications</a></li><li><a data-nav href="/site/tutorials/emulator-adb/">Emulator and adb commands</a></li><li><a data-nav href="/site/tutorials/gradle-files/">Android Gradle files explained</a></li><li><a data-nav href="/site/tutorials/release-apk/">Sign and release your app</a></li></ul></details></nav><article class="prose"><h1 id="jetpack-compose-basics">Jetpack Compose basics</h1>
+<p>Jetpack Compose is how modern Android apps draw their screens. You describe what the screen should look like for the current data, and Compose keeps it up to date.</p>
+<h2 id="composables-are-functions">Composables are functions</h2>
+<p>A composable is a Kotlin function marked <code>@Composable</code>. It can call other composables. This one shows a message and a button:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/gallery/src/App.kt">gallery/src/App.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Composable</span>
+<span class="token-keyword">private</span> <span class="token-keyword">fun</span> <span class="token-type">RetryMessage</span>(onRetry: () -&gt; <span class="token-type">Unit</span>) {
+    <span class="token-type">Column</span>(horizontalAlignment = <span class="token-type">Alignment</span>.<span class="token-type">CenterHorizontally</span>, verticalArrangement = <span class="token-type">Arrangement</span>.spacedBy(<span class="token-number">16.</span>dp)) {
+        <span class="token-type">Text</span>(<span class="token-string">&quot;Could not load the photos&quot;</span>)
+        <span class="token-type">Button</span>(onClick = onRetry) { <span class="token-type">Text</span>(<span class="token-string">&quot;Try again&quot;</span>) }
+    }
+}</code></pre></figure>
+<p>It doesn't know what retrying means. It only reports that the button was pressed, by calling <code>onRetry</code>. Passing data in and events out keeps composables easy to reuse.</p>
+<h2 id="state-makes-screens-change">State makes screens change</h2>
+<p>Screens change when <strong>state</strong> changes. In the counter app, the text reads <code>tapCount</code> and the button increases it:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/counter/src/App.kt">counter/src/App.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Composable</span>
+<span class="token-keyword">fun</span> <span class="token-type">App</span>() {
+    <span class="token-keyword">var</span> tapCount <span class="token-keyword">by</span> rememberSaveable { mutableIntStateOf(<span class="token-number">0</span>) }
+
+    <span class="token-type">Column</span>(
+        modifier = <span class="token-type">Modifier</span>.fillMaxSize(),
+        verticalArrangement = <span class="token-type">Arrangement</span>.spacedBy(<span class="token-number">16.</span>dp, <span class="token-type">Alignment</span>.<span class="token-type">CenterVertically</span>),
+        horizontalAlignment = <span class="token-type">Alignment</span>.<span class="token-type">CenterHorizontally</span>,
+    ) {
+        <span class="token-type">Text</span>(<span class="token-string">&quot;Tapped $tapCount times&quot;</span>, style = <span class="token-type">MaterialTheme</span>.typography.headlineMedium)
+        <span class="token-type">Button</span>(onClick = { tapCount++ }) {
+            <span class="token-type">Text</span>(<span class="token-string">&quot;Tap me&quot;</span>)
+        }
+    }
+}</code></pre></figure>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Tool</th><th scope="col">Survives redraws</th><th scope="col">Survives rotation</th></tr></thead><tbody><tr><td>a plain <code>var</code></td><td>no</td><td>no</td></tr><tr><td><code>remember { mutableStateOf(…) }</code></td><td>yes</td><td>no</td></tr><tr><td><code>rememberSaveable { mutableStateOf(…) }</code></td><td>yes</td><td>yes</td></tr><tr><td>state in a <code>ViewModel</code></td><td>yes</td><td>yes</td></tr></tbody></table></div>
+<p>Use <code>rememberSaveable</code> for small things such as typed text, and a <code>ViewModel</code> for data you load.</p>
+<h2 id="layouts">Layouts</h2>
+<p>Three layouts cover most screens:</p>
+<ul><li><code>Column</code> places items under each other.</li><li><code>Row</code> places items side by side.</li><li><code>Box</code> stacks items on top of each other.</li></ul>
+<p>A <strong>modifier</strong> changes size, spacing, shape or behavior. Order matters, because each step wraps the next one: <code>Modifier.padding(16.dp).background(color)</code> leaves the padding uncolored, and the reverse colors it.</p>
+<h2 id="text-input">Text input</h2>
+<p>A text field shows the state you give it and reports what the person typed. You store the new value, and the field updates:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/notes/src/screens/NoteEditorScreen.kt">notes/src/screens/NoteEditorScreen.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Composable</span>
+<span class="token-keyword">fun</span> <span class="token-type">NoteEditorScreen</span>(onDone: () -&gt; <span class="token-type">Unit</span>, viewModel: <span class="token-type">NotesViewModel</span> = hiltViewModel()) {
+    <span class="token-keyword">var</span> text <span class="token-keyword">by</span> rememberSaveable { mutableStateOf(<span class="token-string">&quot;&quot;</span>) }
+
+    <span class="token-type">Column</span>(
+        modifier = <span class="token-type">Modifier</span>.safeDrawingPadding().padding(<span class="token-number">16.</span>dp),
+        verticalArrangement = <span class="token-type">Arrangement</span>.spacedBy(<span class="token-number">16.</span>dp),
+    ) {
+        <span class="token-type">OutlinedTextField</span>(
+            value = text,
+            onValueChange = { text = it },
+            label = { <span class="token-type">Text</span>(<span class="token-string">&quot;Note&quot;</span>) },
+            modifier = <span class="token-type">Modifier</span>.fillMaxWidth(),
+        )
+        <span class="token-type">Button</span>(
+            enabled = text.isNotBlank(),
+            onClick = {
+                viewModel.addNote(text)
+                onDone()
+            },
+        ) {
+            <span class="token-type">Text</span>(<span class="token-string">&quot;Save&quot;</span>)
+        }
+    }
+}</code></pre></figure>
+<p><code>safeDrawingPadding</code> keeps the form away from the status bar and the keyboard. The button stays disabled until there is something to save.</p>
+<h2 id="lists">Lists</h2>
+<p>For lists of any length, use <code>LazyColumn</code>. It only builds the rows that are visible:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/notes/src/screens/NoteListScreen.kt">notes/src/screens/NoteListScreen.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@OptIn</span>(<span class="token-type">ExperimentalMaterial3Api</span>::<span class="token-keyword">class</span>)
+<span class="token-annotation">@Composable</span>
+<span class="token-keyword">fun</span> <span class="token-type">NoteListScreen</span>(onAddNote: () -&gt; <span class="token-type">Unit</span>, viewModel: <span class="token-type">NotesViewModel</span> = hiltViewModel()) {
+    <span class="token-keyword">val</span> notes <span class="token-keyword">by</span> viewModel.notes.collectAsStateWithLifecycle()
+
+    <span class="token-type">Scaffold</span>(
+        topBar = { <span class="token-type">TopAppBar</span>(title = { <span class="token-type">Text</span>(<span class="token-string">&quot;Notes&quot;</span>) }) },
+        floatingActionButton = {
+            <span class="token-type">FloatingActionButton</span>(onClick = onAddNote) {
+                <span class="token-type">Icon</span>(<span class="token-type">Icons</span>.<span class="token-type">Default</span>.<span class="token-type">EditNote</span>, contentDescription = <span class="token-string">&quot;Add note&quot;</span>)
+            }
+        },
+    ) { padding -&gt;
+        <span class="token-type">LazyColumn</span>(modifier = <span class="token-type">Modifier</span>.fillMaxSize(), contentPadding = padding) {
+            items(notes, key = { it.id }) { note -&gt; <span class="token-type">ListItem</span> { <span class="token-type">Text</span>(note.text) } }
+        }
+    }
+}</code></pre></figure>
+<p>The <code>key</code> tells Compose which row is which, so rows keep their state when the list changes. <code>Scaffold</code> arranges the top bar, the button and the content, and passes <code>padding</code> so that nothing is hidden.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul><li><strong>State without remember.</strong> The value resets each time the function runs again.</li><li><strong>Slow work inside a composable.</strong> Loading files or network data belongs in a <code>ViewModel</code>.</li><li><strong>Ignoring the padding from Scaffold.</strong> The first rows end up under the top bar.</li></ul><section class="official"><h2 id="official-documentation">Official documentation</h2><ul class="link-list"><li><a href="https://developer.android.com/courses/android-basics-compose/course">Android Basics with Compose</a> <span>Google&#x27;s free course for people new to programming.</span></li><li><a href="https://developer.android.com/develop/ui/compose/documentation">Jetpack Compose documentation</a> <span>Layouts, components, theming and animation.</span></li><li><a href="https://developer.android.com/develop/ui/compose/mental-model">Thinking in Compose</a> <span>The ideas behind describing a UI instead of changing one.</span></li><li><a href="https://developer.android.com/develop/ui/compose/state">State in Compose</a> <span>remember, rememberSaveable and moving state up.</span></li><li><a href="https://developer.android.com/develop/ui/compose/designsystems/material3">Material 3 for Compose</a> <span>Color schemes, type and the component set.</span></li></ul></section><nav class="neighbors" aria-label="More pages"><a class="previous" href="/site/tutorials/first-app/"><span>Previous</span>Your first Android app</a><a class="next" href="/site/tutorials/navigation/"><span>Next</span>Move between screens</a></nav></article><nav class="contents" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#composables-are-functions">Composables are functions</a></li><li><a href="#state-makes-screens-change">State makes screens change</a></li><li><a href="#layouts">Layouts</a></li><li><a href="#text-input">Text input</a></li><li><a href="#lists">Lists</a></li><li><a href="#common-mistakes">Common mistakes</a></li></ul></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

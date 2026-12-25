@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android Gradle Files Explained for Compose Projects</title>
+<meta name="description" content="What settings.gradle.kts, build.gradle.kts, the Gradle wrapper and AndroidManifest.xml do in a Kotlin Compose project, and which versions must match.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/tutorials/gradle-files/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="Android Gradle Files Explained for Compose Projects">
+<meta property="og:description" content="What settings.gradle.kts, build.gradle.kts, the Gradle wrapper and AndroidManifest.xml do in a Kotlin Compose project, and which versions must match.">
+<meta property="og:url" content="https://droidvault.github.io/site/tutorials/gradle-files/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DroidVault: open tools and apps for Android, including kpack, which turns Kotlin code into a running app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://droidvault.github.io/site/tutorials/gradle-files/#page", "url": "https://droidvault.github.io/site/tutorials/gradle-files/", "name": "Android Gradle Files Explained for Compose Projects", "description": "What settings.gradle.kts, build.gradle.kts, the Gradle wrapper and AndroidManifest.xml do in a Kotlin Compose project, and which versions must match.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}, "headline": "Android Gradle Files Explained for Compose Projects", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://droidvault.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12-24", "image": "https://droidvault.github.io/site/media/social-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://droidvault.github.io/site/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Android Gradle files explained", "item": "https://droidvault.github.io/site/tutorials/gradle-files/"}]}]}</script>
+</head>
+<body class="page-tutorial">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="reading"><nav class="sidebar" aria-label="Tutorials"><details open><summary>Tutorials</summary><ul><li><a data-nav href="/site/tutorials/first-app/">Your first Android app</a></li><li><a data-nav href="/site/tutorials/compose-basics/">Jetpack Compose basics</a></li><li><a data-nav href="/site/tutorials/navigation/">Move between screens</a></li><li><a data-nav href="/site/tutorials/room-database/">Save data with Room</a></li><li><a data-nav href="/site/tutorials/rest-api-images/">Load a REST API and images</a></li><li><a data-nav href="/site/tutorials/touch-gestures/">Touch gestures and haptics</a></li><li><a data-nav href="/site/tutorials/sensors/">Tilt, shake and other sensors</a></li><li><a data-nav href="/site/tutorials/shortcuts-notifications/">App shortcuts and notifications</a></li><li><a data-nav href="/site/tutorials/emulator-adb/">Emulator and adb commands</a></li><li><a data-nav aria-current="page" href="/site/tutorials/gradle-files/">Android Gradle files explained</a></li><li><a data-nav href="/site/tutorials/release-apk/">Sign and release your app</a></li></ul></details></nav><article class="prose"><h1 id="android-gradle-files-explained">Android Gradle files explained</h1>
+<p>kpack writes these files for you. Knowing what they do helps when you move to Android Studio or read someone else's project. Create a set to look at:</p>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> generate counter <span class="token-annotation">-o</span> counter-android</code></pre></figure>
+<h2 id="who-does-what">Who does what</h2>
+<ul><li><strong>Gradle</strong> is a general build tool. It runs tasks and downloads libraries.</li><li>The <strong>Android Gradle plugin</strong> teaches Gradle to build Android apps.</li><li>The <strong>Kotlin plugin</strong> compiles Kotlin, and the <strong>Compose plugin</strong> adds support for composables.</li></ul>
+<h2 id="settings-gradle-kts">settings.gradle.kts</h2>
+<p>Names the project, lists its modules and says where plugins and libraries come from. Most small apps have a single module called <code>app</code>.</p>
+<figure class="code" data-language="kotlin"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code>dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = <span class="token-string">&quot;counter&quot;</span>
+include(<span class="token-string">&quot;:app&quot;</span>)</code></pre></figure>
+<h2 id="build-gradle-kts">build.gradle.kts</h2>
+<p>The file at the top sets plugin versions for all modules. <code>apply false</code> means "make this available, but don't use it here".</p>
+<figure class="code" data-language="kotlin"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code>plugins {
+    id(<span class="token-string">&quot;com.android.application&quot;</span>) version <span class="token-string">&quot;9.5.3&quot;</span> apply <span class="token-keyword">false</span>
+    id(<span class="token-string">&quot;org.jetbrains.kotlin.plugin.compose&quot;</span>) version <span class="token-string">&quot;2.4.21&quot;</span> apply <span class="token-keyword">false</span>
+}</code></pre></figure>
+<h2 id="app-build-gradle-kts">app/build.gradle.kts</h2>
+<p>This file describes the app. The important parts:</p>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Setting</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>namespace</code></td><td>Package for generated code such as <code>R</code></td></tr><tr><td><code>applicationId</code></td><td>The unique id on phones and in Google Play</td></tr><tr><td><code>compileSdk</code></td><td>Which Android features the compiler knows</td></tr><tr><td><code>minSdk</code></td><td>Oldest Android version that can install the app</td></tr><tr><td><code>targetSdk</code></td><td>The version whose behavior your app expects</td></tr><tr><td><code>versionCode</code></td><td>A number that must grow with each release</td></tr></tbody></table></div>
+<p>Raising <code>compileSdk</code> doesn't change how the app behaves. Raising <code>targetSdk</code> can, so test after changing it.</p>
+<h2 id="the-compose-bom">The Compose BOM</h2>
+<p>Compose is made of many libraries. The BOM is a list of versions that work together, so you state one version instead of ten:</p>
+<figure class="code" data-language="kotlin"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code>implementation(platform(<span class="token-string">&quot;androidx.compose:compose-bom:2026.12.00&quot;</span>))
+implementation(<span class="token-string">&quot;androidx.compose.material3:material3&quot;</span>)</code></pre></figure>
+<h2 id="the-gradle-wrapper">The Gradle wrapper</h2>
+<p><code>gradlew</code> and the <code>gradle/wrapper</code> folder download the exact Gradle version the project expects. Everyone who builds it gets the same one. Use <code>./gradlew</code> instead of a Gradle you installed yourself.</p>
+<h2 id="androidmanifest-xml">AndroidManifest.xml</h2>
+<p>Tells Android about your app: its name, icon, permissions and activities. The activity with the <code>MAIN</code> action and <code>LAUNCHER</code> category is the one that opens from the home screen.</p>
+<h2 id="versions-that-must-match">Versions that must match</h2>
+<p>Most build trouble comes from versions that don't fit together:</p>
+<ul><li>Each Android Gradle plugin needs a minimum Gradle version and JDK.</li><li>The Compose plugin has the same version as Kotlin.</li><li>New Compose versions need a recent <code>compileSdk</code>.</li></ul>
+<p>When you see <code>requires libraries and applications that depend on it to compile against version</code>, raise <code>compileSdk</code>. The <a href="https://developer.android.com/build/releases/gradle-plugin">plugin release notes</a> list which versions belong together.</p>
+<h2 id="useful-tasks">Useful tasks</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">./gradlew</span> :app:assembleDebug
+<span class="token-keyword">./gradlew</span> :app:dependencies
+<span class="token-keyword">./gradlew</span> <span class="token-annotation">--stop</span></code></pre></figure>
+<p>They build a debug APK, show every library with its version, and stop the background Gradle process.</p><section class="official"><h2 id="official-documentation">Official documentation</h2><ul class="link-list"><li><a href="https://developer.android.com/develop/ui/compose/bom">Compose BOM and library mapping</a> <span>How one version number keeps the Compose libraries in step.</span></li><li><a href="https://developer.android.com/build/releases/gradle-plugin">Android Gradle plugin release notes</a> <span>Which plugin, Gradle and JDK versions work together.</span></li><li><a href="https://developer.android.com/build">Configure your build</a> <span>How Gradle builds an Android app.</span></li></ul></section><nav class="neighbors" aria-label="More pages"><a class="previous" href="/site/tutorials/emulator-adb/"><span>Previous</span>Emulator and adb commands</a><a class="next" href="/site/tutorials/release-apk/"><span>Next</span>Sign and release your app</a></nav></article><nav class="contents" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#who-does-what">Who does what</a></li><li><a href="#settings-gradle-kts">settings.gradle.kts</a></li><li><a href="#build-gradle-kts">build.gradle.kts</a></li><li><a href="#app-build-gradle-kts">app/build.gradle.kts</a></li><li><a href="#the-compose-bom">The Compose BOM</a></li><li><a href="#the-gradle-wrapper">The Gradle wrapper</a></li><li><a href="#androidmanifest-xml">AndroidManifest.xml</a></li><li><a href="#versions-that-must-match">Versions that must match</a></li><li><a href="#useful-tasks">Useful tasks</a></li></ul></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

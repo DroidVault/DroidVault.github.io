@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compose Gestures: Long Press, Swipe, Drag and Pinch</title>
+<meta name="description" content="Add long press menus, swipe to dismiss, drag to reorder, pinch to zoom and multi-touch drawing with haptic feedback to a Jetpack Compose app.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/tutorials/touch-gestures/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="Compose Gestures: Long Press, Swipe, Drag and Pinch">
+<meta property="og:description" content="Add long press menus, swipe to dismiss, drag to reorder, pinch to zoom and multi-touch drawing with haptic feedback to a Jetpack Compose app.">
+<meta property="og:url" content="https://droidvault.github.io/site/tutorials/touch-gestures/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DroidVault: open tools and apps for Android, including kpack, which turns Kotlin code into a running app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://droidvault.github.io/site/tutorials/touch-gestures/#page", "url": "https://droidvault.github.io/site/tutorials/touch-gestures/", "name": "Compose Gestures: Long Press, Swipe, Drag and Pinch", "description": "Add long press menus, swipe to dismiss, drag to reorder, pinch to zoom and multi-touch drawing with haptic feedback to a Jetpack Compose app.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}, "headline": "Compose Gestures: Long Press, Swipe, Drag and Pinch", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://droidvault.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12-24", "image": "https://droidvault.github.io/site/media/social-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://droidvault.github.io/site/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Touch gestures and haptics", "item": "https://droidvault.github.io/site/tutorials/touch-gestures/"}]}]}</script>
+</head>
+<body class="page-tutorial">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="reading"><nav class="sidebar" aria-label="Tutorials"><details open><summary>Tutorials</summary><ul><li><a data-nav href="/site/tutorials/first-app/">Your first Android app</a></li><li><a data-nav href="/site/tutorials/compose-basics/">Jetpack Compose basics</a></li><li><a data-nav href="/site/tutorials/navigation/">Move between screens</a></li><li><a data-nav href="/site/tutorials/room-database/">Save data with Room</a></li><li><a data-nav href="/site/tutorials/rest-api-images/">Load a REST API and images</a></li><li><a data-nav aria-current="page" href="/site/tutorials/touch-gestures/">Touch gestures and haptics</a></li><li><a data-nav href="/site/tutorials/sensors/">Tilt, shake and other sensors</a></li><li><a data-nav href="/site/tutorials/shortcuts-notifications/">App shortcuts and notifications</a></li><li><a data-nav href="/site/tutorials/emulator-adb/">Emulator and adb commands</a></li><li><a data-nav href="/site/tutorials/gradle-files/">Android Gradle files explained</a></li><li><a data-nav href="/site/tutorials/release-apk/">Sign and release your app</a></li></ul></details></nav><article class="prose"><h1 id="touch-gestures-and-haptics-in-compose">Touch gestures and haptics in Compose</h1>
+<p>Fingers can do more than click. These examples come from Touch Lab, an app that shows what feels good on a phone.</p>
+<img class="shot" src="/site/media/showcase-touch.webp" alt="Four Touch Lab screens with gesture and sensor demos" width="2400" height="1080">
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> run examples/touchlab</code></pre></figure>
+<h2 id="tap-double-tap-and-long-press">Tap, double tap and long press</h2>
+<p><code>combinedClickable</code> gives one target three actions. A long press opens a menu right where the finger is:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/touchlab/src/TouchPage.kt">touchlab/src/TouchPage.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Composable</span>
+<span class="token-keyword">private</span> <span class="token-keyword">fun</span> <span class="token-type">PressDemo</span>() {
+    <span class="token-keyword">val</span> haptics = <span class="token-type">LocalHapticFeedback</span>.current
+    <span class="token-keyword">var</span> message <span class="token-keyword">by</span> remember { mutableStateOf(<span class="token-string">&quot;Press me&quot;</span>) }
+    <span class="token-keyword">var</span> isMenuOpen <span class="token-keyword">by</span> remember { mutableStateOf(<span class="token-keyword">false</span>) }
+
+    <span class="token-type">DemoCard</span>(<span class="token-string">&quot;One target, three actions&quot;</span>, <span class="token-string">&quot;Tap, double tap, or long press for a menu&quot;</span>) {
+        <span class="token-type">Box</span> {
+            <span class="token-type">PlayArea</span>(
+                <span class="token-type">Modifier</span>.height(TASK_HEIGHT).combinedClickable(
+                    onClick = { message = <span class="token-string">&quot;Tapped&quot;</span> },
+                    onDoubleClick = { message = <span class="token-string">&quot;Loved ❤️&quot;</span> },
+                    onLongClick = {
+                        haptics.performHapticFeedback(<span class="token-type">HapticFeedbackType</span>.<span class="token-type">LongPress</span>)
+                        isMenuOpen = <span class="token-keyword">true</span>
+                    },
+                ),
+            ) { <span class="token-type">Text</span>(message) }
+            <span class="token-type">DropdownMenu</span>(expanded = isMenuOpen, onDismissRequest = { isMenuOpen = <span class="token-keyword">false</span> }) {
+                listOf(<span class="token-string">&quot;Pinned 📌&quot;</span>, <span class="token-string">&quot;Archived 🗂️&quot;</span>).forEach { action -&gt;
+                    <span class="token-type">DropdownMenuItem</span>(
+                        text = { <span class="token-type">Text</span>(action) },
+                        onClick = {
+                            message = action
+                            isMenuOpen = <span class="token-keyword">false</span>
+                        },
+                    )
+                }
+            }
+        }
+    }
+}</code></pre></figure>
+<p>The short vibration tells the person that the press counted, before they lift the finger.</p>
+<h2 id="swipe-away-and-drag-to-reorder">Swipe away and drag to reorder</h2>
+<p><code>SwipeToDismissBox</code> handles the swipe. <code>detectDragGesturesAfterLongPress</code> waits for a hold, so dragging doesn't get in the way of scrolling:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/touchlab/src/TouchPage.kt">touchlab/src/TouchPage.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Composable</span>
+<span class="token-keyword">private</span> <span class="token-keyword">fun</span> <span class="token-type">TaskDemo</span>() {
+    <span class="token-keyword">val</span> haptics = <span class="token-type">LocalHapticFeedback</span>.current
+    <span class="token-keyword">val</span> tasks = remember { mutableStateListOf(<span class="token-string">&quot;Coffee&quot;</span>, <span class="token-string">&quot;Emails&quot;</span>, <span class="token-string">&quot;Workout&quot;</span>, <span class="token-string">&quot;Groceries&quot;</span>) }
+    <span class="token-keyword">val</span> taskHeightPixels = with(<span class="token-type">LocalDensity</span>.current) { TASK_HEIGHT.toPx() }
+    <span class="token-keyword">var</span> draggedTask <span class="token-keyword">by</span> remember { mutableStateOf&lt;<span class="token-type">String</span>?&gt;(<span class="token-keyword">null</span>) }
+    <span class="token-keyword">var</span> dragOffset <span class="token-keyword">by</span> remember { mutableFloatStateOf(<span class="token-number">0f</span>) }
+
+    <span class="token-keyword">fun</span> dragBy(distance: <span class="token-type">Float</span>) {
+        dragOffset += distance
+        <span class="token-keyword">val</span> currentIndex = tasks.indexOf(draggedTask)
+        <span class="token-keyword">val</span> targetIndex = currentIndex + (dragOffset / taskHeightPixels).roundToInt()
+        <span class="token-keyword">if</span> (targetIndex == currentIndex || targetIndex !<span class="token-keyword">in</span> tasks.indices) <span class="token-keyword">return</span>
+        tasks.add(targetIndex, tasks.removeAt(currentIndex))
+        dragOffset -= (targetIndex - currentIndex) * taskHeightPixels
+        haptics.performHapticFeedback(<span class="token-type">HapticFeedbackType</span>.<span class="token-type">SegmentTick</span>)
+    }
+
+    <span class="token-type">DemoCard</span>(<span class="token-string">&quot;Direct manipulation&quot;</span>, <span class="token-string">&quot;Swipe a task away, or hold and drag to reorder&quot;</span>) {
+        <span class="token-type">Column</span> {
+            tasks.forEach { task -&gt;
+                key(task) {
+                    <span class="token-keyword">val</span> isDragged = task == draggedTask
+                    <span class="token-type">SwipeToDismissBox</span>(
+                        state = rememberSwipeToDismissBoxState(),
+                        backgroundContent = {},
+                        onDismiss = {
+                            haptics.performHapticFeedback(<span class="token-type">HapticFeedbackType</span>.<span class="token-type">Confirm</span>)
+                            tasks.remove(task)
+                        },
+                        modifier = <span class="token-type">Modifier</span>
+                            .height(TASK_HEIGHT)
+                            .padding(vertical = <span class="token-number">2.</span>dp)
+                            .zIndex(<span class="token-keyword">if</span> (isDragged) <span class="token-number">1f</span> <span class="token-keyword">else</span> <span class="token-number">0f</span>)
+                            .offset { <span class="token-type">IntOffset</span>(<span class="token-number">0</span>, <span class="token-keyword">if</span> (isDragged) dragOffset.roundToInt() <span class="token-keyword">else</span> <span class="token-number">0</span>) }
+                            .pointerInput(<span class="token-type">Unit</span>) {
+                                detectDragGesturesAfterLongPress(
+                                    onDragStart = {
+                                        haptics.performHapticFeedback(<span class="token-type">HapticFeedbackType</span>.<span class="token-type">LongPress</span>)
+                                        dragOffset = <span class="token-number">0f</span>
+                                        draggedTask = task
+                                    },
+                                    onDragEnd = { draggedTask = <span class="token-keyword">null</span> },
+                                    onDragCancel = { draggedTask = <span class="token-keyword">null</span> },
+                                ) { change, distance -&gt;
+                                    change.consume()
+                                    dragBy(distance.y)
+                                }
+                            },
+                    ) {
+                        <span class="token-type">PlayArea</span>(<span class="token-type">Modifier</span>.fillMaxHeight()) { <span class="token-type">Text</span>(task) }
+                    }
+                }
+            }
+        }
+    }
+}</code></pre></figure>
+<p>When the dragged row has moved more than half a row, the list swaps two items and gives a small tick.</p>
+<h2 id="pinch-and-twist">Pinch and twist</h2>
+<p>A transformable state reports how two fingers changed the zoom and rotation:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/touchlab/src/TouchPage.kt">touchlab/src/TouchPage.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Composable</span>
+<span class="token-keyword">private</span> <span class="token-keyword">fun</span> <span class="token-type">PinchDemo</span>() {
+    <span class="token-keyword">var</span> zoom <span class="token-keyword">by</span> remember { mutableFloatStateOf(<span class="token-number">1f</span>) }
+    <span class="token-keyword">var</span> rotation <span class="token-keyword">by</span> remember { mutableFloatStateOf(<span class="token-number">0f</span>) }
+    <span class="token-keyword">val</span> animatedZoom <span class="token-keyword">by</span> animateFloatAsState(zoom)
+    <span class="token-keyword">val</span> transformation = rememberTransformableState { _, zoomChange, _, rotationChange -&gt;
+        zoom = (zoom * zoomChange).coerceIn(ZOOM_RANGE)
+        rotation += rotationChange
+    }
+
+    <span class="token-type">DemoCard</span>(<span class="token-string">&quot;Two fingers&quot;</span>, <span class="token-string">&quot;Pinch to zoom and twist to rotate&quot;</span>) {
+        <span class="token-type">PlayArea</span>(<span class="token-type">Modifier</span>.height(PLAY_AREA_HEIGHT).transformable(transformation)) {
+            <span class="token-type">Text</span>(
+                <span class="token-string">&quot;🚀&quot;</span>,
+                style = <span class="token-type">MaterialTheme</span>.typography.displayLarge,
+                modifier = <span class="token-type">Modifier</span>.graphicsLayer {
+                    scaleX = animatedZoom
+                    scaleY = animatedZoom
+                    rotationZ = rotation
+                },
+            )
+        }
+        <span class="token-type">Text</span>(<span class="token-string">&quot;Zoom ${(zoom * 100).roundToInt()}%, rotated ${rotation.roundToInt()}°&quot;</span>)
+    }
+}</code></pre></figure>
+<p><code>graphicsLayer</code> applies the change while drawing, which keeps it smooth.</p>
+<h2 id="follow-every-finger">Follow every finger</h2>
+<p>For full control, read the pointer events yourself. Every finger has an id that stays the same until it lifts:</p>
+<figure class="code" data-language="kotlin"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/touchlab/src/TouchPage.kt">touchlab/src/TouchPage.kt</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-annotation">@Composable</span>
+<span class="token-keyword">private</span> <span class="token-keyword">fun</span> <span class="token-type">FingerPaintDemo</span>() {
+    <span class="token-keyword">val</span> dots = remember { mutableStateListOf&lt;<span class="token-type">Pair</span>&lt;<span class="token-type">Offset</span>, <span class="token-type">Color</span>&gt;&gt;() }
+    <span class="token-keyword">var</span> mostFingers <span class="token-keyword">by</span> remember { mutableIntStateOf(<span class="token-number">0</span>) }
+
+    <span class="token-type">DemoCard</span>(<span class="token-string">&quot;Every finger counts&quot;</span>, <span class="token-string">&quot;Paint with several fingers; each gets a color&quot;</span>) {
+        <span class="token-type">PlayArea</span>(
+            <span class="token-type">Modifier</span>.height(PLAY_AREA_HEIGHT).pointerInput(<span class="token-type">Unit</span>) {
+                awaitEachGesture {
+                    <span class="token-keyword">do</span> {
+                        <span class="token-keyword">val</span> fingers = awaitPointerEvent().changes.filter { it.pressed }
+                        mostFingers = maxOf(mostFingers, fingers.size)
+                        fingers.forEach { finger -&gt;
+                            dots += finger.position to fingerColor(finger.id.value)
+                            finger.consume()
+                        }
+                    } <span class="token-keyword">while</span> (fingers.isNotEmpty())
+                }
+            },
+        ) {
+            <span class="token-type">Canvas</span>(<span class="token-type">Modifier</span>.matchParentSize()) {
+                dots.forEach { (position, color) -&gt; drawCircle(color, radius = <span class="token-number">10.</span>dp.toPx(), center = position) }
+            }
+        }
+        <span class="token-type">Text</span>(<span class="token-string">&quot;Most fingers at once: $mostFingers&quot;</span>)
+    }
+}</code></pre></figure>
+<h2 id="make-gestures-easy-to-find">Make gestures easy to find</h2>
+<ul><li><strong>Offer another way.</strong> Not everyone can swipe or pinch. Put the same action in a menu too.</li><li><strong>Keep targets large.</strong> Aim for at least 48 by 48 dp.</li><li><strong>Put main actions low.</strong> Thumbs reach the bottom of the screen more easily than the top.</li><li><strong>Vibrate with care.</strong> Confirm something that happened, and don't buzz for every tap.</li></ul><section class="official"><h2 id="official-documentation">Official documentation</h2><ul class="link-list"><li><a href="https://developer.android.com/develop/ui/compose/touch-input/pointer-input">Gestures in Compose</a> <span>Taps, drags, swipes and multi-touch.</span></li><li><a href="https://developer.android.com/develop/ui/views/haptics/haptics-principles">Haptic feedback principles</a> <span>When a vibration helps and when it annoys.</span></li></ul></section><nav class="neighbors" aria-label="More pages"><a class="previous" href="/site/tutorials/rest-api-images/"><span>Previous</span>Load a REST API and images</a><a class="next" href="/site/tutorials/sensors/"><span>Next</span>Tilt, shake and other sensors</a></nav></article><nav class="contents" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#tap-double-tap-and-long-press">Tap, double tap and long press</a></li><li><a href="#swipe-away-and-drag-to-reorder">Swipe away and drag to reorder</a></li><li><a href="#pinch-and-twist">Pinch and twist</a></li><li><a href="#follow-every-finger">Follow every finger</a></li><li><a href="#make-gestures-easy-to-find">Make gestures easy to find</a></li></ul></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

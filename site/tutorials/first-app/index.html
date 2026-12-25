@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Your First Android App from the Command Line</title>
+<meta name="description" content="Make a Kotlin Compose Android app from the terminal: install the tools, create the app, run it on an emulator and change it while it runs.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://droidvault.github.io/site/tutorials/first-app/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DroidVault">
+<meta property="og:title" content="Build Your First Android App from the Command Line">
+<meta property="og:description" content="Make a Kotlin Compose Android app from the terminal: install the tools, create the app, run it on an emulator and change it while it runs.">
+<meta property="og:url" content="https://droidvault.github.io/site/tutorials/first-app/">
+<meta property="og:image" content="https://droidvault.github.io/site/media/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DroidVault: open tools and apps for Android, including kpack, which turns Kotlin code into a running app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="/site/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/site/apple-touch-icon.png">
+<link rel="preload" href="/site/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/styles.css?v=5df50a31">
+<script src="/site/site.js?v=ac996b95" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://droidvault.github.io/site/tutorials/first-app/#page", "url": "https://droidvault.github.io/site/tutorials/first-app/", "name": "Build Your First Android App from the Command Line", "description": "Make a Kotlin Compose Android app from the terminal: install the tools, create the app, run it on an emulator and change it while it runs.", "inLanguage": "en", "isPartOf": {"@id": "https://droidvault.github.io/#website"}, "headline": "Build Your First Android App from the Command Line", "author": {"@type": "Person", "name": "Abhishek Sengar", "url": "https://droidvault.github.io/site/about/", "sameAs": ["https://www.linkedin.com/in/abhishek-sengar", "https://github.com/monad-one"]}, "datePublished": "2026-12-24", "image": "https://droidvault.github.io/site/media/social-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DroidVault", "item": "https://droidvault.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://droidvault.github.io/site/tutorials/"}, {"@type": "ListItem", "position": 3, "name": "Your first Android app", "item": "https://droidvault.github.io/site/tutorials/first-app/"}]}]}</script>
+</head>
+<body class="page-tutorial">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/site/logo-mark.svg" alt="" width="30" height="30">DroidVault</a>
+    <div class="nav-links">
+    <a data-nav href="/site/kpack/">kpack</a>
+    <a data-nav href="/site/apps/">Apps</a>
+    <a data-nav href="/site/tutorials/">Tutorials</a>
+    <a data-nav href="/site/resources/">Resources</a>
+    <a class="nav-repository" href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+    </div>
+    <a data-nav href="/site/about/" class="nav-about">About</a>
+  </nav>
+</header>
+<main id="main">
+<div class="reading"><nav class="sidebar" aria-label="Tutorials"><details open><summary>Tutorials</summary><ul><li><a data-nav aria-current="page" href="/site/tutorials/first-app/">Your first Android app</a></li><li><a data-nav href="/site/tutorials/compose-basics/">Jetpack Compose basics</a></li><li><a data-nav href="/site/tutorials/navigation/">Move between screens</a></li><li><a data-nav href="/site/tutorials/room-database/">Save data with Room</a></li><li><a data-nav href="/site/tutorials/rest-api-images/">Load a REST API and images</a></li><li><a data-nav href="/site/tutorials/touch-gestures/">Touch gestures and haptics</a></li><li><a data-nav href="/site/tutorials/sensors/">Tilt, shake and other sensors</a></li><li><a data-nav href="/site/tutorials/shortcuts-notifications/">App shortcuts and notifications</a></li><li><a data-nav href="/site/tutorials/emulator-adb/">Emulator and adb commands</a></li><li><a data-nav href="/site/tutorials/gradle-files/">Android Gradle files explained</a></li><li><a data-nav href="/site/tutorials/release-apk/">Sign and release your app</a></li></ul></details></nav><article class="prose"><h1 id="build-your-first-android-app-from-the-command-line">Build your first Android app from the command line</h1>
+<p>You will create an app, run it on a virtual phone and change it while it runs. No Android experience is needed.</p>
+<h2 id="1-install-the-tools">1. Install the tools</h2>
+<p>Install <a href="https://developer.android.com/studio">Android Studio</a> and open it once. It downloads the Android SDK, which is the toolbox for building apps. Then create a virtual phone in <strong>Tools &gt; Device Manager</strong>.</p>
+<p>Next, <a href="/site/kpack/docs/install/">install kpack</a> and check that everything is ready:</p>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> doctor</code></pre></figure>
+<p>Each line should start with <code>ok</code>.</p>
+<h2 id="2-create-the-app">2. Create the app</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> new counter</code></pre></figure>
+<p>You get two files that matter. The first says what the app is called:</p>
+<figure class="code" data-language="toml"><figcaption><a href="https://github.com/DroidVault/DroidVault.github.io/blob/main/examples/counter/app.toml">counter/app.toml</a></figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-type">name</span> = <span class="token-string">&quot;counter&quot;</span>
+<span class="token-type">id</span> = <span class="token-string">&quot;com.example.counter&quot;</span>
+<span class="token-type">version</span> = <span class="token-string">&quot;1.0.0&quot;</span>
+<span class="token-type">packages</span> = []</code></pre></figure>
+<p>The second is the app itself:</p>
+<figure class="code" data-language="kotlin"><figcaption>counter/src/App.kt</figcaption><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">import</span> androidx.compose.foundation.layout.<span class="token-type">Arrangement</span>
+<span class="token-keyword">import</span> androidx.compose.foundation.layout.<span class="token-type">Column</span>
+<span class="token-keyword">import</span> androidx.compose.foundation.layout.fillMaxSize
+<span class="token-keyword">import</span> androidx.compose.material3.<span class="token-type">Button</span>
+<span class="token-keyword">import</span> androidx.compose.material3.<span class="token-type">MaterialTheme</span>
+<span class="token-keyword">import</span> androidx.compose.material3.<span class="token-type">Text</span>
+<span class="token-keyword">import</span> androidx.compose.runtime.<span class="token-type">Composable</span>
+<span class="token-keyword">import</span> androidx.compose.runtime.getValue
+<span class="token-keyword">import</span> androidx.compose.runtime.mutableIntStateOf
+<span class="token-keyword">import</span> androidx.compose.runtime.saveable.rememberSaveable
+<span class="token-keyword">import</span> androidx.compose.runtime.setValue
+<span class="token-keyword">import</span> androidx.compose.ui.<span class="token-type">Alignment</span>
+<span class="token-keyword">import</span> androidx.compose.ui.<span class="token-type">Modifier</span>
+<span class="token-keyword">import</span> androidx.compose.ui.unit.dp
+
+<span class="token-annotation">@Composable</span>
+<span class="token-keyword">fun</span> <span class="token-type">App</span>() {
+    <span class="token-keyword">var</span> tapCount <span class="token-keyword">by</span> rememberSaveable { mutableIntStateOf(<span class="token-number">0</span>) }
+
+    <span class="token-type">Column</span>(
+        modifier = <span class="token-type">Modifier</span>.fillMaxSize(),
+        verticalArrangement = <span class="token-type">Arrangement</span>.spacedBy(<span class="token-number">16.</span>dp, <span class="token-type">Alignment</span>.<span class="token-type">CenterVertically</span>),
+        horizontalAlignment = <span class="token-type">Alignment</span>.<span class="token-type">CenterHorizontally</span>,
+    ) {
+        <span class="token-type">Text</span>(<span class="token-string">&quot;Tapped $tapCount times&quot;</span>, style = <span class="token-type">MaterialTheme</span>.typography.headlineMedium)
+        <span class="token-type">Button</span>(onClick = { tapCount++ }) {
+            <span class="token-type">Text</span>(<span class="token-string">&quot;Tap me&quot;</span>)
+        }
+    }
+}</code></pre></figure>
+<h2 id="3-run-it">3. Run it</h2>
+<figure class="code" data-language="shell"><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code><span class="token-keyword">kpack</span> watch counter</code></pre></figure>
+<p>Pick a phone if kpack asks. The first build downloads what it needs, which can take a few minutes. Then the app opens in the emulator.</p>
+<img class="phone" src="/site/media/screens/counter.webp" alt="The counter app after seven taps" width="720" height="1560" loading="lazy">
+<h2 id="4-change-something">4. Change something</h2>
+<p>Leave <code>watch</code> running. Open <code>src/App.kt</code> in any editor, change <code>&quot;Tap me&quot;</code> to <code>&quot;Add one&quot;</code> and save. A few seconds later the button has its new label.</p>
+<p>Now make a mistake on purpose. Change <code>tapCount++</code> to <code>tapCuont++</code> and save. kpack shows the file, line and column:</p>
+<figure class="code" data-language=""><button class="copy" type="button" hidden>Copy</button><pre tabindex="0"><code>error: Build failed.
+counter/src/App.kt:26:28 Unresolved reference &#x27;tapCuont&#x27;.</code></pre></figure>
+<p>Fix it, save, and the app is back.</p>
+<h2 id="how-the-code-works">How the code works</h2>
+<ul><li><code>@Composable</code> marks a function that describes part of the screen.</li><li><code>tapCount</code> is <strong>state</strong>. When it changes, Android redraws the text that uses it.</li><li><code>rememberSaveable</code> keeps the number when the phone rotates.</li><li><code>Column</code> places things under each other. <code>Modifier.fillMaxSize()</code> lets it use the whole screen.</li></ul>
+<h2 id="next-steps">Next steps</h2>
+<p>Make a file to share with <code>kpack apk counter</code>, or continue with <a href="/site/tutorials/compose-basics/">Jetpack Compose basics</a>.</p><section class="official"><h2 id="official-documentation">Official documentation</h2><ul class="link-list"><li><a href="https://developer.android.com/get-started/overview">Android developer guides</a> <span>The official home for how Android apps work.</span></li><li><a href="https://developer.android.com/courses/android-basics-compose/course">Android Basics with Compose</a> <span>Google&#x27;s free course for people new to programming.</span></li><li><a href="https://kotlinlang.org/docs/kotlin-tour-welcome.html">Kotlin tour</a> <span>Learn Kotlin&#x27;s syntax in short, runnable chapters.</span></li><li><a href="https://developer.android.com/studio">Download Android Studio</a> <span>Includes the SDK, a JDK and the emulator that kpack uses.</span></li></ul></section><nav class="neighbors" aria-label="More pages"><a class="next" href="/site/tutorials/compose-basics/"><span>Next</span>Jetpack Compose basics</a></nav></article><nav class="contents" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-install-the-tools">1. Install the tools</a></li><li><a href="#2-create-the-app">2. Create the app</a></li><li><a href="#3-run-it">3. Run it</a></li><li><a href="#4-change-something">4. Change something</a></li><li><a href="#how-the-code-works">How the code works</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wide footer-inner">
+    <p class="footer-brand"><img src="/site/logo-mark.svg" alt="" width="36" height="36">DroidVault: open tools and apps for Android.</p>
+    <nav aria-label="Footer">
+      <a href="/site/kpack/">kpack</a>
+      <a href="/site/kpack/docs/install/">Install kpack</a>
+      <a href="/site/kpack/docs/packages/">kpack packages</a>
+      <a href="/site/kpack/faq/">kpack FAQ</a>
+      <a href="/site/tutorials/">Tutorials</a>
+      <a href="/site/apps/">Apps</a>
+      <a href="/site/resources/">Resources</a>
+      <a href="/site/about/">About</a>
+      <a href="https://github.com/DroidVault/DroidVault.github.io">GitHub</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </nav>
+    <p class="legal">© 2026 Abhishek Sengar. Free software under the <a href="/LICENSE">GNU GPL, version 2 or later</a>. Android is a trademark of Google LLC. DroidVault is an independent project, not affiliated with or endorsed by Google.</p>
+  </div>
+</footer>
+</body>
+</html>

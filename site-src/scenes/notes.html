@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="scene.css">
+<body style="background:#ffc83d">
+<div class="disc" style="width:1500px;height:1500px;left:-420px;top:-120px;background:#ffe08a"></div>
+<div class="disc" style="width:760px;height:760px;left:1780px;top:520px;background:#ff9f7d"></div>
+<div class="phone" style="left:230px;top:140px;width:500px;rotate:-6deg"><img src="../static/media/screens/note-editor.webp"></div>
+<div class="phone" style="left:800px;top:60px;width:500px;rotate:2deg"><img src="../static/media/screens/notes.webp"></div>
+<div class="window" style="left:1390px;top:230px;width:900px"><header>notes/src/data/NoteDatabase.kt</header><pre><span style="color:#ffcf8b">@Dao</span>
+<span class="k">interface</span> <span class="t">NoteDao</span> {
+    <span style="color:#ffcf8b">@Query</span>(<span class="s">"SELECT * FROM Note
+        ORDER BY id DESC"</span>)
+    <span class="k">fun</span> observeAll():
+        <span class="t">Flow</span>&lt;<span class="t">List</span>&lt;<span class="t">Note</span>&gt;&gt;
+
+    <span style="color:#ffcf8b">@Insert</span>
+    <span class="k">suspend fun</span> insert(note: <span class="t">Note</span>)
+}</pre></div>
+</body>
